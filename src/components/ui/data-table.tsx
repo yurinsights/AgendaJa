@@ -8,6 +8,8 @@ import {
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
+  Edit2,
+  Trash2,
 } from "lucide-react";
 
 type Column<T> = {
@@ -20,6 +22,8 @@ type DataTableProps<T> = {
   data: T[];
   paginated?: boolean;
   itemsPerPage?: number;
+  onEdit?: (row: T) => void;
+  onDelete?: (row: T) => void;
 };
 
 export function DataTable<T extends { id: string | number }>({
@@ -27,6 +31,8 @@ export function DataTable<T extends { id: string | number }>({
   data,
   paginated = false,
   itemsPerPage = 10,
+  onEdit,
+  onDelete,
 }: DataTableProps<T>) {
   const [page, setPage] = useState(1);
   const totalPages = Math.ceil(data.length / itemsPerPage);
@@ -40,23 +46,41 @@ export function DataTable<T extends { id: string | number }>({
         <TableHeader>
           <TableRow className="bg-muted/50 ">
             {columns.map((col) => (
-              <TableCell className="py-2 rounded-tl-md" key={String(col.accessor)}>
+              <TableCell className="py-2" key={String(col.accessor)}>
                 {col.header}
               </TableCell>
             ))}
+            {(onEdit || onDelete) && (
+              <TableCell className="py-2 text-right ">Ações</TableCell>
+            )}
           </TableRow>
         </TableHeader>
         <TableBody>
           {paginatedData.map((row) => (
             <TableRow key={row.id}>
               {columns.map((col) => (
-                <TableCell
-                  className="rounded-bl-md py-2.5"
-                  key={String(col.accessor)}
-                >
+                <TableCell className=" py-2.5" key={String(col.accessor)}>
                   {String(row[col.accessor])}
                 </TableCell>
               ))}
+              {(onEdit || onDelete) && (
+                <TableCell className="py-2 flex flex-row gap-2 justify-end ">
+                  <Button
+                    variant="secondary"
+                    size="icon"
+                    onClick={() => onEdit?.(row)}
+                  >
+                    <Edit2 />
+                  </Button>
+                  <Button
+                    variant="destructive"
+                    size="icon"
+                    onClick={() => onDelete?.(row)}
+                  >
+                    <Trash2 />
+                  </Button>
+                </TableCell>
+              )}
             </TableRow>
           ))}
         </TableBody>
@@ -65,7 +89,7 @@ export function DataTable<T extends { id: string | number }>({
         <div className="flex justify-end items-center gap-3 mt-5 ">
           <div className="flex flex-row gap-1.5">
             <Button
-              variant="outline"
+              variant="secondary"
               size="icon"
               onClick={() => setPage(1)}
               disabled={page === 1}
@@ -75,7 +99,7 @@ export function DataTable<T extends { id: string | number }>({
             </Button>
 
             <Button
-              variant="outline"
+              variant="secondary"
               size="icon"
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page === 1}
@@ -90,7 +114,7 @@ export function DataTable<T extends { id: string | number }>({
 
           <div className="flex flex-row gap-1.5">
             <Button
-              variant="outline"
+              variant="secondary"
               size="icon"
               onClick={() => setPage((p) => (p < totalPages ? p + 1 : p))}
               disabled={page >= totalPages}
@@ -100,7 +124,7 @@ export function DataTable<T extends { id: string | number }>({
             </Button>
 
             <Button
-              variant="outline"
+              variant="secondary"
               size="icon"
               onClick={() => setPage(totalPages)}
               disabled={page === totalPages}

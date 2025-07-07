@@ -1,3 +1,5 @@
+'use client'
+
 import { DataTable } from "../ui/data-table";
 import { Customer } from "@/types/customer";
 
@@ -27,6 +29,8 @@ export function ClientTable({
       itemsPerPage={itemsPerPage}
       columns={columns}
       data={data}
+      onEdit={(row) => console.log(row)}
+      onDelete={(row) => console.log(row)}
     />
   );
 }
