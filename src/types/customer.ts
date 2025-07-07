@@ -1,7 +1,7 @@
-export interface Customer {
-    id: string;
+export type Customer = {
+    id: string | number;
     name: string;
     email: string;
     phone: string;
-    address: string;
+    address?: string;
 }

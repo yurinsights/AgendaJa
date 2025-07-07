@@ -15,7 +15,7 @@ type DataTableProps<T> = {
   itemsPerPage?: number;
 };
 
-export default function DataTable<T extends { id: string | number }>({
+export function DataTable<T extends { id: string | number }>({
   columns,
   data,
   paginated = false,
@@ -27,27 +27,31 @@ export default function DataTable<T extends { id: string | number }>({
     : data;
 
   return (
-    <Table>
-      <TableHeader>
-        {columns.map((col) => (
-          <TableHeader key={String(col.accessor)}>{col.header}</TableHeader>
-        ))}
-      </TableHeader>
-      <TableBody>
-        {data.map((row) => (
-          <TableRow key={row.id}>
+    <div>
+      <Table>
+        <TableHeader>
+          <TableRow>
             {columns.map((col) => (
-              <TableCell key={String(col.accessor)}>
-                {String(row[col.accessor])}
-              </TableCell>
+              <TableCell key={String(col.accessor)}>{col.header}</TableCell>
             ))}
           </TableRow>
-        ))}
-      </TableBody>
-
+        </TableHeader>
+        <TableBody>
+          {data.map((row) => (
+            <TableRow key={row.id}>
+              {columns.map((col) => (
+                <TableCell key={String(col.accessor)}>
+                  {String(row[col.accessor])}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
       {paginated && (
-        <div className="flex justify-end items-center gap-2">
+        <div className="flex justify-end items-center gap-4 mt-3 ml-auto">
           <Button
+            variant="outline"
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={page === 1}
           >
@@ -55,6 +59,7 @@ export default function DataTable<T extends { id: string | number }>({
           </Button>
           <span className="text-sm">Página {page}</span>
           <Button
+            variant="outline"
             onClick={() =>
               setPage((p) =>
                 p < Math.ceil(data.length / itemsPerPage) ? p + 1 : p
@@ -66,6 +71,6 @@ export default function DataTable<T extends { id: string | number }>({
           </Button>
         </div>
       )}
-    </Table>
+    </div>
   );
 }
