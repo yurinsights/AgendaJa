@@ -19,7 +19,7 @@ interface ClientTableProps {
 
 export function ClientTable({
   paginated = false,
-  itemsPerPage = 10,
+  itemsPerPage = 0,
 }: ClientTableProps) {
   return (
     <DataTable
