@@ -1,4 +1,4 @@
-import { ClientTable } from "@/components/common/client-table";
+import { ClientTable } from "@/components/data-display/client-table";
 import { HeadingText } from "@/components/ui/text";
 
 export function CustomerSection() {

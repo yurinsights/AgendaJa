@@ -1,91 +1,151 @@
-"use client";
+"use client"
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback, useMemo } from "react"
 import {
   collection,
   onSnapshot,
   query,
-  addDoc,
+  addDoc, 
   deleteDoc,
   updateDoc,
   doc,
-  getDocs,
-  setDoc,
-} from "firebase/firestore";
-import { db } from "@/lib/firebaseconfig";
-import { useUser } from "@/context/user-context";
-import { Customer, CustomerInput } from "@/types/customer";
+} from "firebase/firestore"
+import { db } from "@/lib/firebaseconfig"
+import { useUser } from "@/context/user-context"
+import type { Customer, CustomerInput } from "@/types/customer"
 
 export function useCustomers() {
-  const { user } = useUser();
-  const [customers, setCustomers] = useState<Customer[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { user } = useUser()
+  const [customers, setCustomers] = useState<Customer[]>([])
+  const [loading, setLoading] = useState(true) 
+  const [error, setError] = useState<string | null>(null)
+
+  const [isAdding, setIsAdding] = useState(false)
+  const [isUpdating, setIsUpdating] = useState(false)
+  const [isDeleting, setIsDeleting] = useState(false)
 
   useEffect(() => {
-    if (!user) return;
+    if (!user?.uid) {
+      setCustomers([])
+      setLoading(false)
+      return
+    }
 
-    const q = query(collection(db, "estabelecimento", user.uid, "clientes"));
+    setLoading(true) 
+    setError(null)
+
+    const customersCollectionRef = collection(db, "estabelecimento", user.uid, "clientes")
+    const q = query(customersCollectionRef)
 
     const unsubscribe = onSnapshot(
       q,
       (snapshot) => {
-        const lista: Customer[] = [];
+        const fetchedCustomers: Customer[] = []
         snapshot.forEach((docSnap) => {
-          const data = docSnap.data() as CustomerInput;
-          lista.push({ id: docSnap.id, ...data });
-        });
-        setCustomers(lista);
-        setLoading(false);
+          const data = docSnap.data() as CustomerInput
+          fetchedCustomers.push({ id: docSnap.id, ...data })
+        })
+        setCustomers(fetchedCustomers)
+        setLoading(false)
       },
       (err) => {
-        console.error("Erro ao buscar clientes:", err);
-        setError("Erro ao buscar clientes");
-        setLoading(false);
+        console.error("Erro ao buscar clientes:", err)
+        setError("Erro ao buscar clientes. Por favor, tente novamente.")
+        setLoading(false)
+      },
+    )
+
+    return () => unsubscribe()
+  }, [user]) 
+
+  const adicionarCustomer = useCallback(
+    async (customer: CustomerInput) => {
+      if (!user?.uid) {
+        setError("Usuário não autenticado para adicionar cliente.")
+        return
       }
-    );
-
-    return () => unsubscribe();
-  }, [user]);
-
-   const adicionarCustomer = async (customer: CustomerInput) => {
-    if (!user) return;
-
-    const clientesRef = collection(db, "estabelecimento", user.uid, "clientes");
-    const snapshot = await getDocs(clientesRef);
-
-    let maxId = 0;
-
-    snapshot.forEach((docSnap) => {
-      const docId = parseInt(docSnap.id, 10);
-      if (!isNaN(docId) && docId > maxId) {
-        maxId = docId;
+      setIsAdding(true)
+      setError(null) 
+      try {
+        const customersCollectionRef = collection(db, "estabelecimento", user.uid, "clientes")
+        await addDoc(customersCollectionRef, customer)
+       
+      } catch (err) {
+        console.error("Erro ao adicionar cliente:", err)
+        setError("Erro ao adicionar cliente. Por favor, tente novamente.")
+        throw err 
+      } finally {
+        setIsAdding(false)
       }
-    });
+    },
+    [user],
+  ) 
+  const atualizarCustomer = useCallback(
+    async (id: string, dados: Partial<CustomerInput>) => {
+      if (!user?.uid) {
+        setError("Usuário não autenticado para atualizar cliente.")
+        return
+      }
+      setIsUpdating(true)
+      setError(null)
+      try {
+        const docRef = doc(db, "estabelecimento", user.uid, "clientes", id)
+        await updateDoc(docRef, dados)
+      } catch (err) {
+        console.error("Erro ao atualizar cliente:", err)
+        setError("Erro ao atualizar cliente. Por favor, tente novamente.")
+        throw err
+      } finally {
+        setIsUpdating(false)
+      }
+    },
+    [user],
+  )
+  const excluirCustomer = useCallback(
+    async (id: string) => {
+      if (!user?.uid) {
+        setError("Usuário não autenticado para excluir cliente.")
+        return
+      }
+      setIsDeleting(true)
+      setError(null)
+      try {
+        const docRef = doc(db, "estabelecimento", user.uid, "clientes", id)
+        await deleteDoc(docRef)
+      } catch (err) {
+        console.error("Erro ao excluir cliente:", err)
+        setError("Erro ao excluir cliente. Por favor, tente novamente.")
+        throw err
+      } finally {
+        setIsDeleting(false)
+      }
+    },
+    [user],
+  ) 
+  const memoizedReturn = useMemo(
+    () => ({
+      customers,
+      loading,
+      error,
+      isAdding,
+      isUpdating,
+      isDeleting,
+      adicionarCustomer,
+      atualizarCustomer,
+      excluirCustomer,
+    }),
+    [
+      customers,
+      loading,
+      error,
+      isAdding,
+      isUpdating,
+      isDeleting,
+      adicionarCustomer,
+      atualizarCustomer,
+      excluirCustomer,
+    ],
+  )
 
-    const novoId = (maxId + 1).toString();
-
-    await setDoc(doc(clientesRef, novoId), customer);
-  };
-
-  const atualizarCustomer = async (id: string, dados: Partial<CustomerInput>) => {
-    if (!user) return;
-    const docRef = doc(db, "estabelecimento", user.uid, "clientes", id);
-    await updateDoc(docRef, dados);
-  };
-
-  const excluirCustomer = async (id: string) => {
-    if (!user) return;
-    const docRef = doc(db, "estabelecimento", user.uid, "clientes", id);
-    await deleteDoc(docRef);
-  };
-
-  return {
-    customers,
-    loading,
-    error,
-    adicionarCustomer,
-    atualizarCustomer,
-    excluirCustomer,
-  };
+  return memoizedReturn
 }
