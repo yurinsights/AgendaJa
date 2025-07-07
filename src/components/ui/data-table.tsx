@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Table, TableBody, TableCell, TableHeader, TableRow } from "./table";
 import { Button } from "./button";
+import { Label } from "./label";
 
 type Column<T> = {
   header: string;
@@ -30,9 +31,9 @@ export function DataTable<T extends { id: string | number }>({
     <div>
       <Table>
         <TableHeader>
-          <TableRow className="bg-muted/50">
+          <TableRow className="bg-muted/50 ">
             {columns.map((col) => (
-              <TableCell className="rounded-tl-md py-2" key={String(col.accessor)}>
+              <TableCell className=" py-2" key={String(col.accessor)}>
                 {col.header}
               </TableCell>
             ))}
@@ -59,7 +60,7 @@ export function DataTable<T extends { id: string | number }>({
           >
             Anterior
           </Button>
-          <span className="text-sm">Página {page}</span>
+          <Label>Página {page}</Label>
           <Button
             variant="outline"
             onClick={() =>
