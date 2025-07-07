@@ -30,9 +30,11 @@ export function DataTable<T extends { id: string | number }>({
     <div>
       <Table>
         <TableHeader>
-          <TableRow>
+          <TableRow className="bg-muted/50">
             {columns.map((col) => (
-              <TableCell key={String(col.accessor)}>{col.header}</TableCell>
+              <TableCell className="rounded-tl-md py-2" key={String(col.accessor)}>
+                {col.header}
+              </TableCell>
             ))}
           </TableRow>
         </TableHeader>
@@ -40,7 +42,7 @@ export function DataTable<T extends { id: string | number }>({
           {data.map((row) => (
             <TableRow key={row.id}>
               {columns.map((col) => (
-                <TableCell key={String(col.accessor)}>
+                <TableCell className="rounded-bl-md py-2.5" key={String(col.accessor)}>
                   {String(row[col.accessor])}
                 </TableCell>
               ))}
@@ -49,7 +51,7 @@ export function DataTable<T extends { id: string | number }>({
         </TableBody>
       </Table>
       {paginated && (
-        <div className="flex justify-end items-center gap-4 mt-3 ml-auto">
+        <div className="flex justify-end items-center gap-4 mt-5 ">
           <Button
             variant="outline"
             onClick={() => setPage((p) => Math.max(1, p - 1))}
