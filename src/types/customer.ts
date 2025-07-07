@@ -1,7 +1,9 @@
-export type Customer = {
-    id: string | number;
-    name: string;
-    email: string;
-    phone: string;
-    address?: string;
-}
+export type CustomerInput = {
+  nome: string;
+  telefone: string;
+  email?: string;
+};
+
+export type Customer = CustomerInput & {
+  id: string;
+};

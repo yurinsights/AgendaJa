@@ -1,5 +1,4 @@
 import { ClientTable } from "@/components/common/client-table";
-import { Container } from "@/components/common/container";
 import { HeadingText } from "@/components/ui/text";
 
 export function CustomerSection() {
