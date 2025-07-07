@@ -16,7 +16,7 @@ export default function Page() {
       <div className="flex md:flex-row items-center justify-between">
         <HeadingText>Clientes</HeadingText>
 
-        <ButtonLink variant="default" href="/clients">Ver Tudo</ButtonLink>
+        <ButtonLink variant="default" href="/customers">Ver Tudo</ButtonLink>
       </div>
       <ClientTable paginated={true} itemsPerPage={10} />
     </Container>

@@ -4,6 +4,7 @@ import { DataTable } from "../ui/data-table";
 import { Customer } from "@/types/customer";
 
 const columns: { header: string; accessor: keyof Customer }[] = [
+  { header: "ID", accessor: "id" },
   { header: "Nome", accessor: "name" },
   { header: "Email", accessor: "email" },
   { header: "Telefone", accessor: "phone" },
