@@ -10,7 +10,8 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils"; 
+import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 export function NavMain({
   items,
@@ -33,16 +34,18 @@ export function NavMain({
 
             return (
               <SidebarMenuItem key={item.title}>
-                <SidebarMenuButton
-                  className={cn(
-                    "py-5 cursor-pointer",
-                    isActive && "bg-primary font-semibold"
-                  )}
-                  tooltip={item.title}
-                >
-                  {item.icon && <item.icon />}
-                  <span className="text-md">{item.title}</span>
-                </SidebarMenuButton>
+                <Link href={item.url}>
+                  <SidebarMenuButton
+                    className={cn(
+                      "py-5 cursor-pointer hover:bg-accent-secondary transition-all",
+                      isActive && "bg-primary text-white font-semibold hover:bg-primary/90"
+                    )}
+                    tooltip={item.title}
+                  >
+                    {item.icon && <item.icon />}
+                    <span className="text-md">{item.title}</span>
+                  </SidebarMenuButton>
+                </Link>
               </SidebarMenuItem>
             );
           })}
