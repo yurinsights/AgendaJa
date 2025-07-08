@@ -13,11 +13,25 @@ import { auth, db } from "@/lib/firebaseconfig";
 import { useRouter } from "next/navigation";
 
 type UserData = {
-  nome: string;
-  email: string;
-  telefone?: string;
-  avatar?: string;
-  endereco?: string;
+  infos: {
+    nome: string;
+    email: string;
+    avatar?: string;
+    telefone?: string;
+    endereco?: string;
+    cidade?: string;
+    estado?: string;
+    numero?: string;
+    rua?: string;
+    email_dono?: string;
+    telefone_dono?: string;
+  };
+  business: {
+    horario_inicio: string;
+    horario_fim: string;
+    dias_funcionamento: string[];
+    intervalo: number;
+  };
 };
 
 type UserContextType = {
@@ -45,19 +59,23 @@ export function UserProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+    const unsubscribeAuth = onAuthStateChanged(auth, (firebaseUser) => {
       setLoading(true);
       setUser(firebaseUser);
       setUserData(null);
       setError(null);
 
       if (firebaseUser) {
-        const docRef = doc(db, "estabelecimento", firebaseUser.uid);
+        const docRef = doc(db, "estabelecimento", firebaseUser.uid, "config", "specs");
         const unsubscribeDoc = onSnapshot(
           docRef,
           (docSnap) => {
             if (docSnap.exists()) {
-              setUserData(docSnap.data() as UserData);
+              const data = docSnap.data();
+              const infos = data.infos || {};
+              const business = data.business || {};
+
+              setUserData({ infos, business });
             } else {
               setError("Dados do estabelecimento não encontrados.");
               setUserData(null);
@@ -72,17 +90,14 @@ export function UserProvider({ children }: { children: ReactNode }) {
           }
         );
 
-        return () => {
-          unsubscribeDoc();
-          unsubscribe();
-        };
+        return () => unsubscribeDoc();
       } else {
         setUserData(null);
         setLoading(false);
       }
     });
 
-    return () => unsubscribe();
+    return () => unsubscribeAuth();
   }, []);
 
   const logout = () => {

@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import { doc, updateDoc } from "firebase/firestore";
+import { useState, useCallback, useEffect, useMemo } from "react";
+import { doc, getDoc, updateDoc } from "firebase/firestore";
 import { db } from "@/lib/firebaseconfig";
 import { useUser } from "@/context/user-context";
 import { toast } from "sonner";
@@ -9,8 +9,36 @@ import { EstabelecimentoInfo } from "@/types/estabelecimento";
 
 export function useEstabelecimentoInfo() {
   const { user } = useUser();
+  const [infos, setInfos] = useState<any>(null);
+  const [business, setBusiness] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const fetchEstabelecimentoInfo = useCallback(async () => {
+    if (!user?.uid) return;
+    setLoading(true);
+    setError(null);
+
+    try {
+      const docRef = doc(db, "estabelecimento", user.uid, "config", "specs");
+      const snap = await getDoc(docRef);
+
+      if (snap.exists()) {
+        const data = snap.data();
+        setInfos(data.infos || {});
+        setBusiness(data.business || {});
+      } else {
+        setError("Documento não encontrado.");
+        toast.error("Informações não encontradas.");
+      }
+    } catch (err) {
+      console.error("Erro ao buscar informações:", err);
+      setError("Erro ao buscar informações.");
+      toast.error("Erro ao buscar informações.");
+    } finally {
+      setLoading(false);
+    }
+  }, [user]);
 
   const updateEstabelecimentoInfo = useCallback(
     async (data: Partial<EstabelecimentoInfo>) => {
@@ -19,28 +47,52 @@ export function useEstabelecimentoInfo() {
         toast.error("Usuário não autenticado.");
         return;
       }
-
       setLoading(true);
       setError(null);
 
       try {
-        const docRef = doc(db, "estabelecimento", user.uid);
-        await updateDoc(docRef, data);
+        const docRef = doc(db, "estabelecimento", user.uid, "config", "specs");
+
+        const flattened: Record<string, any> = {};
+        for (const [k, v] of Object.entries(data)) {
+          if (typeof v === "object" && v !== null) {
+            for (const [subK, subV] of Object.entries(v)) {
+              flattened[`${k}.${subK}`] = subV;
+            }
+          } else {
+            flattened[k] = v;
+          }
+        }
+
+        await updateDoc(docRef, flattened);
         toast.success("Informações atualizadas com sucesso!");
+        await fetchEstabelecimentoInfo();
       } catch (err) {
-        console.error("Erro ao atualizar estabelecimento:", err);
+        console.error("Erro ao atualizar informações:", err);
         setError("Erro ao atualizar informações.");
         toast.error("Erro ao atualizar informações.");
       } finally {
         setLoading(false);
       }
     },
-    [user]
+    [user, fetchEstabelecimentoInfo]
   );
 
-  return {
-    updateEstabelecimentoInfo,
-    loading,
-    error,
-  };
+  useEffect(() => {
+    fetchEstabelecimentoInfo();
+  }, [fetchEstabelecimentoInfo]);
+
+  const memoizedReturn = useMemo(
+    () => ({
+      infos,
+      business,
+      loading,
+      error,
+      fetchEstabelecimentoInfo,
+      updateEstabelecimentoInfo,
+    }),
+    [infos, business, loading, error, fetchEstabelecimentoInfo, updateEstabelecimentoInfo]
+  );
+
+  return memoizedReturn;
 }

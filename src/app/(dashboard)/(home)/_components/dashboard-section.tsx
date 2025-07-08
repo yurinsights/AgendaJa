@@ -13,7 +13,7 @@ export function DashboardSection() {
     <>
       <HeadingText>
         Olá,{" "}
-        <span className="font-semibold text-primary">{userData?.nome}</span>!{" "}
+        <span className="font-semibold text-primary">{userData?.infos.nome}</span>!{" "}
       </HeadingText>
 
       <SectionCards />

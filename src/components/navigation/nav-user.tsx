@@ -48,7 +48,7 @@ export function NavUser() {
     );
   }
 
-  const avatarSrc = userData.avatar || "";
+  const avatarSrc = userData.infos.avatar || "";
 
   return (
     <SidebarMenu>
@@ -61,17 +61,17 @@ export function NavUser() {
             >
               <Avatar className="h-8 w-8 rounded-lg grayscale">
                 {avatarSrc ? (
-                  <AvatarImage src={avatarSrc} alt={userData.nome} />
+                  <AvatarImage src={avatarSrc} alt={userData.infos.nome} />
                 ) : (
                   <AvatarFallback className="rounded-lg">
-                    {userData.nome ? userData.nome[0] : "U"}
+                    {userData.infos.nome ? userData.infos.nome[0] : "U"}
                   </AvatarFallback>
                 )}
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">{userData.nome}</span>
+                <span className="truncate font-medium">{userData.infos.nome}</span>
                 <span className="text-muted-foreground truncate text-xs">
-                  {userData.email}
+                  {userData.infos.email}
                 </span>
               </div>
               <IconDotsVertical className="ml-auto size-4" />
@@ -87,17 +87,17 @@ export function NavUser() {
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                 <Avatar className="h-8 w-8 rounded-lg">
                   {avatarSrc ? (
-                    <AvatarImage src={avatarSrc} alt={userData.nome} />
+                    <AvatarImage src={avatarSrc} alt={userData.infos.nome} />
                   ) : (
                     <AvatarFallback className="rounded-lg">
-                      {userData.nome ? userData.nome[0] : "U"}
+                      {userData.infos.nome ? userData.infos.nome[0] : "U"}
                     </AvatarFallback>
                   )}
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">{userData.nome}</span>
+                  <span className="truncate font-medium">{userData.infos.nome}</span>
                   <span className="text-muted-foreground truncate text-xs">
-                    {userData.email}
+                    {userData.infos.email}
                   </span>
                 </div>
               </div>
