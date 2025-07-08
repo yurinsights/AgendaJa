@@ -1,16 +1,23 @@
 "use client";
 
-import { DataTable } from "../ui/data-table";
+import { Column, DataTable } from "../ui/data-table";
 import { Customer } from "@/types/customer";
 import { useCustomers } from "@/hooks/useCustomers";
 
-const columns: { header: string; accessor: keyof Customer }[] = [
-  { header: "ID", accessor: "id" },
+const columns: Column<Customer>[] = [
+  {
+    header: "ID",
+    accessor: "id",
+    className: "w-10 pr-5",
+    render: (row) => {
+      const text = String(row.id);
+      return text.length > 5 ? text.slice(0, 5) + "..." : text;
+    },
+  },
   { header: "Nome", accessor: "nome" },
   { header: "Email", accessor: "email" },
   { header: "Telefone", accessor: "telefone" },
-] as const;
-
+]; 
 interface CustomerTableProps {
   paginated?: boolean;
   itemsPerPage?: number;

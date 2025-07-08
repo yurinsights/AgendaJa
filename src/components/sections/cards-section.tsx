@@ -13,7 +13,7 @@ import {
 export function SectionCards() {
   return (
     <div className="grid grid-cols-1 gap-4 @xl/main:grid-cols-2 @5xl/main:grid-cols-3">
-      <Card className="@container/card bg-card-gradient">
+      <Card className="@container/card shadow-none bg-card-gradient">
         <CardHeader>
           <CardDescription>Total Revenue</CardDescription>
           <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -36,7 +36,7 @@ export function SectionCards() {
         </CardFooter>
       </Card>
 
-      <Card className="@container/card bg-card-gradient">
+      <Card className="@container/card shadow-none bg-card-gradient">
         <CardHeader>
           <CardDescription>New Customers</CardDescription>
           <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -59,7 +59,7 @@ export function SectionCards() {
         </CardFooter>
       </Card>
 
-      <Card className="@container/card bg-card-gradient">
+      <Card className="@container/card shadow-none bg-card-gradient">
         <CardHeader>
           <CardDescription>Active Accounts</CardDescription>
           <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">

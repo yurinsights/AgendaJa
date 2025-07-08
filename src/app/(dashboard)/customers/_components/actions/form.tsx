@@ -23,7 +23,7 @@ export function Form({ loading = false }: CustomerFormProps) {
         <Label>Nome</Label>
         <Input
           autoComplete="off"
-          placeholder="Insira o nome do cliente"
+          placeholder="ex: John Doe"
           type="text"
           {...register("nome", { required: true })}
         />
@@ -41,7 +41,7 @@ export function Form({ loading = false }: CustomerFormProps) {
           render={({ field }) => (
             <IMaskInput
               {...field}
-              mask="(00) 00000-0000"
+              mask="ex: (00) 00000-0000"
               placeholder="(99) 99999-9999"
               className="input"
               unmask={true}
@@ -52,10 +52,10 @@ export function Form({ loading = false }: CustomerFormProps) {
           <p className="text-red-500 text-sm">Telefone obrigatório</p>
         )}
       </div>
-      <div className="flex flex-col space-x-1">
+      <div className="flex flex-col gap-2">
         <Label>Email</Label>
         <Input
-          placeholder="Insira o email do cliente"
+          placeholder="ex: example@example.com"
           type="email"
           {...register("email", { required: true })}
         />

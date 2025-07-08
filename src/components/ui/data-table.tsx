@@ -12,9 +12,11 @@ import {
   Trash2,
 } from "lucide-react";
 
-type Column<T> = {
+export type Column<T> = {
   header: string;
   accessor: keyof T;
+  render?: (row: T) => React.ReactNode;
+  className?: string;
 };
 
 type DataTableProps<T> = {
@@ -46,7 +48,10 @@ export function DataTable<T extends { id: string | number }>({
         <TableHeader>
           <TableRow className="bg-muted/50 ">
             {columns.map((col) => (
-              <TableCell className="py-2" key={String(col.accessor)}>
+              <TableCell
+                className={`py-2 ${col.className ?? ""}`}
+                key={String(col.accessor)}
+              >
                 {col.header}
               </TableCell>
             ))}
@@ -59,8 +64,11 @@ export function DataTable<T extends { id: string | number }>({
           {paginatedData.map((row) => (
             <TableRow key={row.id}>
               {columns.map((col) => (
-                <TableCell className=" py-2.5" key={String(col.accessor)}>
-                  {String(row[col.accessor])}
+                <TableCell
+                  className={`py-2.5 ${col.className ?? ""}`}
+                  key={String(col.accessor)}
+                >
+                  {col.render ? col.render(row) : String(row[col.accessor])}
                 </TableCell>
               ))}
               {(onEdit || onDelete) && (
@@ -89,7 +97,7 @@ export function DataTable<T extends { id: string | number }>({
         <div className="flex justify-end items-center gap-3 mt-5 ">
           <div className="flex flex-row gap-1.5">
             <Button
-              variant="secondary"
+              variant={page === 1 ? "secondary" : "default"}
               size="icon"
               onClick={() => setPage(1)}
               disabled={page === 1}
@@ -124,7 +132,7 @@ export function DataTable<T extends { id: string | number }>({
             </Button>
 
             <Button
-              variant="secondary"
+              variant={page === totalPages ? "secondary" : "default"}
               size="icon"
               onClick={() => setPage(totalPages)}
               disabled={page === totalPages}

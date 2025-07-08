@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { CustomerTable } from "@/components/data-display/customer-table";
 import { HeadingText } from "@/components/ui/text";
-import { OpenModal } from "./customer-actions/open-modal";
+import { OpenModal } from "./actions/open-modal";
 import { Customer } from "@/types/customer";
 import { Button } from "../../../../components/ui/button";
 import { useCustomers } from "@/hooks/useCustomers";

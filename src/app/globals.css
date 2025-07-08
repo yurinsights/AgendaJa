@@ -74,8 +74,8 @@
   --card-gradient: linear-gradient(
     135deg,
     hsla(0, 0%, 100%, 1) 0%,
-    hsla(0, 0%, 95%, 1) 48%,
-    hsla(0, 0%, 93%, 1) 100%
+    hsla(0, 0%, 98.5%, 1) 48%,
+    hsla(0, 0%, 97%, 1) 100%
   );
 }
 
