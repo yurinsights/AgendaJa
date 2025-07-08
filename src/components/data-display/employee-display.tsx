@@ -26,6 +26,8 @@ const columns: Column<Employee>[] = [
   { header: "Nome", accessor: "nome" },
   { header: "Email", accessor: "email" },
   { header: "Telefone", accessor: "telefone" },
+  { header: "CPF", accessor: "cpf" },
+  { header: "Endereço", accessor: "endereco" },
 ];
 
 interface EmployeeDisplayProps {

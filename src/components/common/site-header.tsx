@@ -10,6 +10,8 @@ import Image from "next/image";
 const namedRoutes: Record<string, string> = {
   "/": "Dashboard",
   "/customers": "Clientes",
+  "/employees": "Funcionários",
+  "/schedules": "Agendamentos",
 };
 export function SiteHeader() {
   const pathname = usePathname();

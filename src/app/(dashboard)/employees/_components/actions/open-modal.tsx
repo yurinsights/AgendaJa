@@ -13,6 +13,7 @@ import { EmployeeInput, Employee } from "@/types/employee";
 import { Form } from "@/app/(dashboard)/employees/_components/actions/form";
 import { Button } from "@/components/ui/button";
 import { useForm, FormProvider } from "react-hook-form";
+import { useEffect } from "react";
 
 interface OpenModalProps {
   employee?: Employee | null;
@@ -20,17 +21,8 @@ interface OpenModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
-export function OpenModal({
-  employee,
-  open,
-  onOpenChange,
-}: OpenModalProps) {
-  const {
-    addEmployee,
-    updateEmployee,
-    isAdding,
-    isUpdating,
-  } = useEmployees();
+export function OpenModal({ employee, open, onOpenChange }: OpenModalProps) {
+  const { addEmployee, updateEmployee, isAdding, isUpdating } = useEmployees();
 
   const methods = useForm<EmployeeInput>({
     defaultValues: employee ?? {
@@ -41,6 +33,20 @@ export function OpenModal({
       endereco: "",
     },
   });
+
+  useEffect(() => {
+    if (employee) {
+      methods.reset(employee);
+    } else {
+      methods.reset({
+        nome: "",
+        telefone: "",
+        email: "",
+        cpf: "",
+        endereco: "",
+      });
+    }
+  }, [employee, methods]);
 
   const { handleSubmit, reset } = methods;
 
@@ -64,7 +70,8 @@ export function OpenModal({
         <DialogHeader>
           <DialogTitle>{employee ? "Editar" : "Novo"} Funcionário</DialogTitle>
           <DialogDescription>
-            Preencha o formulário abaixo para {employee ? "editar" : "cadastrar"} um funcionário.
+            Preencha o formulário abaixo para{" "}
+            {employee ? "editar" : "cadastrar"} um funcionário.
           </DialogDescription>
         </DialogHeader>
 

@@ -13,6 +13,7 @@ import { CustomerInput, Customer } from "@/types/customer";
 import { Form } from "@/app/(dashboard)/customers/_components/actions/form";
 import { Button } from "@/components/ui/button";
 import { useForm, FormProvider } from "react-hook-form";
+import { useEffect } from "react";
 
 interface OpenModalProps {
   customer?: Customer | null;
@@ -20,17 +21,9 @@ interface OpenModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
-export function OpenModal({
-  customer,
-  open,
-  onOpenChange,
-}: OpenModalProps) {
-  const {
-    adicionarCustomer,
-    atualizarCustomer,
-    isAdding,
-    isUpdating,
-  } = useCustomers();
+export function OpenModal({ customer, open, onOpenChange }: OpenModalProps) {
+  const { adicionarCustomer, atualizarCustomer, isAdding, isUpdating } =
+    useCustomers();
 
   const methods = useForm<CustomerInput>({
     defaultValues: customer ?? {
@@ -39,6 +32,18 @@ export function OpenModal({
       email: "",
     },
   });
+
+  useEffect(() => {
+    if (customer) {
+      methods.reset(customer);
+    } else {
+      methods.reset({
+        nome: "",
+        telefone: "",
+        email: "",
+      });
+    }
+  }, [customer, methods]);
 
   const { handleSubmit, reset } = methods;
 
@@ -50,7 +55,7 @@ export function OpenModal({
         await adicionarCustomer(data);
       }
       onOpenChange(false);
-      reset(); 
+      reset();
     } catch (err) {
       console.error("Erro ao salvar:", err);
     }
@@ -62,7 +67,8 @@ export function OpenModal({
         <DialogHeader>
           <DialogTitle>{customer ? "Editar" : "Novo"} Cliente</DialogTitle>
           <DialogDescription>
-            Preencha o formulário abaixo para {customer ? "editar" : "cadastrar"} um cliente.
+            Preencha o formulário abaixo para{" "}
+            {customer ? "editar" : "cadastrar"} um cliente.
           </DialogDescription>
         </DialogHeader>
 
