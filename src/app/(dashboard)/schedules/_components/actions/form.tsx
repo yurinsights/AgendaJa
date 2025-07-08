@@ -70,21 +70,21 @@ export function Form({ loading = false }: FormProps) {
         <Controller
           name="data"
           control={control}
-          rules={{ required: true, pattern: /^\d{4}-\d{2}-\d{2}$/ }}
+          rules={{ required: true, pattern: /^\d{2}\/\d{2}\/\d{4}$/ }}
           render={({ field }) => (
             <IMaskInput
               {...field}
-              mask="00-00-2025"
-              placeholder="dd-mm-yyyy"
+              mask="00/00/0000"
+              placeholder="dd/mm/yyyy"
               className="input"
               disabled={loading}
-              unmask={false}
+              unmask={true}
             />
           )}
         />
         {errors.data && (
           <p className="text-red-500 text-sm">
-            Data obrigatória no formato yyyy-mm-dd
+            Data obrigatória no formato dd/mm/yyyy
           </p>
         )}
       </div>

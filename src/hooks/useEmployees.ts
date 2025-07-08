@@ -20,6 +20,8 @@ export function useEmployees() {
   const { user } = useUser();
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [loading, setLoading] = useState(true);
+
+  // contar total de funcionários
   const [employeeCount, setEmployeeCount] = useState(0);
   const [error, setError] = useState<string | null>(null);
 

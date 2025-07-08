@@ -21,6 +21,7 @@ export function useCustomers() {
   const { user } = useUser();
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [loading, setLoading] = useState(true);
+  // contar total de clientes
   const [customerCount, setCustomerCount] = useState(0);
   const [error, setError] = useState<string | null>(null);
 

@@ -10,6 +10,7 @@ import {
   updateDoc,
   doc,
   serverTimestamp,
+  where,
 } from "firebase/firestore";
 import { db } from "@/lib/firebaseconfig";
 import { useUser } from "@/context/user-context";
@@ -22,6 +23,7 @@ export function useSchedules() {
   const [loading, setLoading] = useState(true);
   const [scheduleCount, setScheduleCount] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  
 
   const [isAdding, setIsAdding] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
@@ -44,7 +46,8 @@ export function useSchedules() {
       user.uid,
       "agendamentos" 
     );
-    const q = query(schedulesCollectionRef);
+    
+    const q = query(schedulesCollectionRef, where("status", "==", "confirmado"));
 
     const unsubscribe = onSnapshot(
       q,

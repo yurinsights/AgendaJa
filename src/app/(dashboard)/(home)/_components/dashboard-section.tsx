@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { SectionCards } from "@/app/(dashboard)/(home)/_components/cards-section";
 import { CustomerDisplay } from "@/components/data-display/customer-display";
@@ -6,17 +6,30 @@ import { HeadingText } from "@/components/ui/text";
 import { ButtonLink } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { useUser } from "@/context/user-context";
+import { useCustomers } from "@/hooks/useCustomers";
+import { useEmployees } from "@/hooks/useEmployees";
+import { useSchedules } from "@/hooks/useSchedules";
 
 export function DashboardSection() {
   const { userData } = useUser();
+  const { customerCount } = useCustomers();
+  const { employeeCount } = useEmployees();
+  const { scheduleCount } = useSchedules();
   return (
     <>
       <HeadingText>
         Olá,{" "}
-        <span className="font-semibold text-primary">{userData?.infos.nome}</span>!{" "}
+        <span className="font-semibold text-primary">
+          {userData?.infos.nome}
+        </span>
+        !{" "}
       </HeadingText>
 
-      <SectionCards />
+      <SectionCards
+        customerCount={customerCount}
+        employeeCount={employeeCount}
+        scheduleCount={scheduleCount}
+      />
 
       <Separator />
 
@@ -27,7 +40,7 @@ export function DashboardSection() {
           Ver Tudo
         </ButtonLink>
       </div>
-      <CustomerDisplay paginated={true} itemsPerPage={10} />
+      <CustomerDisplay itemsPerPage={10} />
     </>
   );
 }

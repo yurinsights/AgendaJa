@@ -93,20 +93,8 @@ export function EditEstabelecimentoModal({
                 mask="(00) 00000-0000"
                 className="input"
                 placeholder="(00) 00000-0000"
+                unmask={true}
               />
-            </div>
-            <div className="flex flex-col gap-2">
-              <Label>Telefone do Dono</Label>
-              <IMaskInput
-                {...register("infos.telefone_dono")}
-                mask="(00) 00000-0000"
-                className="input"
-                placeholder="(00) 00000-0000"
-              />
-            </div>
-            <div className="flex flex-col gap-2">
-              <Label>Email do Dono</Label>
-              <Input type="email" {...register("infos.email_dono")} />
             </div>
             <div className="flex flex-col gap-2">
               <Label>Rua</Label>

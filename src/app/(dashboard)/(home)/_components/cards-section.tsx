@@ -10,75 +10,64 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-export function SectionCards() {
+interface SectionCardsProps {
+  customerCount: number;
+  employeeCount: number;
+  scheduleCount: number;
+}
+
+export function SectionCards({
+  customerCount,
+  employeeCount,
+  scheduleCount,
+}: SectionCardsProps) {
+  const cards = [
+    {
+      title: "Agendamentos Confirmados",
+      count: scheduleCount,
+      icon: <IconTrendingUp />,
+      badge: null,
+    },
+    {
+      title: "Total de clientes",
+      count: customerCount,
+      icon: <IconTrendingDown />,
+      badge: null,
+    },
+    {
+      title: "Total de funcionários",
+      count: employeeCount,
+      icon: <IconTrendingUp />,
+      badge: null,
+    },
+  ];
+
   return (
     <div className="grid grid-cols-1 gap-4 @xl/main:grid-cols-2 @5xl/main:grid-cols-3">
-      <Card className="@container/card shadow-none bg-card-gradient">
-        <CardHeader>
-          <CardDescription>Total Revenue</CardDescription>
-          <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-            $1,250.00
-          </CardTitle>
-          <CardAction>
-            <Badge variant="outline">
-              <IconTrendingUp />
-              +12.5%
-            </Badge>
-          </CardAction>
-        </CardHeader>
-        <CardFooter className="flex-col items-start gap-1.5 text-sm">
-          <div className="line-clamp-1 flex gap-2 font-medium">
-            Trending up this month <IconTrendingUp className="size-4" />
-          </div>
-          <div className="text-muted-foreground">
-            Visitors for the last 6 months
-          </div>
-        </CardFooter>
-      </Card>
-
-      <Card className="@container/card shadow-none bg-card-gradient">
-        <CardHeader>
-          <CardDescription>New Customers</CardDescription>
-          <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-            1,234
-          </CardTitle>
-          <CardAction>
-            <Badge variant="outline">
-              <IconTrendingDown />
-              -20%
-            </Badge>
-          </CardAction>
-        </CardHeader>
-        <CardFooter className="flex-col items-start gap-1.5 text-sm">
-          <div className="line-clamp-1 flex gap-2 font-medium">
-            Down 20% this period <IconTrendingDown className="size-4" />
-          </div>
-          <div className="text-muted-foreground">
-            Acquisition needs attention
-          </div>
-        </CardFooter>
-      </Card>
-
-      <Card className="@container/card shadow-none bg-card-gradient">
-        <CardHeader>
-          <CardDescription>Active Accounts</CardDescription>
-          <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-            45,678
-          </CardTitle>
-          <CardAction>
-            <Badge variant="outline">
-              <IconTrendingUp />
-              +12.5%
-            </Badge>
-          </CardAction>
-        </CardHeader>
-        <CardFooter className="flex-col items-start gap-1.5 text-sm">
-          <div className="line-clamp-1 flex gap-2 font-medium">
-            Strong user retention <IconTrendingUp className="size-4" />
-          </div>
-          <div className="text-muted-foreground">Engagement exceed targets</div>
-        </CardFooter>
-      </Card>
+      {cards.map((card, index) => (
+        <Card
+          key={index}
+          className="@container/card shadow-none bg-card-gradient"
+        >
+          <CardHeader>
+            <CardDescription>{card.title}</CardDescription>
+            <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
+              {card.count}
+            </CardTitle>
+            {/* <CardAction>
+              <Badge variant="outline">{card.icon} +X%</Badge>
+            </CardAction> */}
+          </CardHeader>
+          {/* <CardFooter className="flex-col items-start gap-1.5 text-sm">
+            <div className="line-clamp-1 flex gap-2 font-medium">
+              Futura Feature {card.icon}
+            </div>
+            <div className="text-muted-foreground">
+              Futura Feature
+            </div>
+          </CardFooter> */}
+        </Card>
+      ))}
     </div>
   );
 }

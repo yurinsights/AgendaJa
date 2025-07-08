@@ -104,6 +104,8 @@ export function UserProvider({ children }: { children: ReactNode }) {
     try {
       auth.signOut();
       router.push("/login");
+      setUser(null);
+      setUserData(null);
     } catch (err) {
       console.error("Erro ao deslogar:", err);
     }
