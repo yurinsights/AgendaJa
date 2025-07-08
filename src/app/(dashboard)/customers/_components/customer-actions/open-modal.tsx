@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { useCustomers } from "@/hooks/useCustomers";
 import { CustomerInput, Customer } from "@/types/customer";
-import { Form } from "@/components/sections/customer-actions/form";
+import { Form } from "@/app/(dashboard)/customers/_components/customer-actions/form";
 import { Button } from "@/components/ui/button";
 import { useForm, FormProvider } from "react-hook-form";
 

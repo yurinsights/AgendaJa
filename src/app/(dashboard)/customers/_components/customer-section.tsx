@@ -5,7 +5,7 @@ import { CustomerTable } from "@/components/data-display/customer-table";
 import { HeadingText } from "@/components/ui/text";
 import { OpenModal } from "./customer-actions/open-modal";
 import { Customer } from "@/types/customer";
-import { Button } from "../ui/button";
+import { Button } from "../../../../components/ui/button";
 import { useCustomers } from "@/hooks/useCustomers";
 import {
   DialogContent,
@@ -14,7 +14,7 @@ import {
   DialogTitle,
   DialogDescription,
   DialogFooter,
-} from "../ui/dialog";
+} from "../../../../components/ui/dialog";
 export function CustomerSection() {
   const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(
     null
