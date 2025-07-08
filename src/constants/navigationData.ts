@@ -43,7 +43,7 @@ export const navigationData = {
     },
     {
       title: "Agendamentos",
-      url: "#",
+      url: "/schedules",
       icon: IconChartBar,
     },
   ],

@@ -10,8 +10,9 @@ import {
 } from "@/components/ui/card";
 import { Button } from "../ui/button";
 import { Edit2, Trash2 } from "lucide-react";
-import { getCategoryNameById } from "@/lib/get-category";
+import { getCategoryNameById } from "@/utils/get-category";
 import { useCategories } from "@/hooks/useCategories";
+import { formatCurrency } from "@/utils/formatCurrency";
 
 interface ServiceDisplayProps {
   paginated?: boolean;
@@ -44,11 +45,7 @@ export function ServiceDisplay({
     {
       header: "Preço",
       accessor: "preco",
-      render: (row) =>
-        row.preco?.toLocaleString("pt-BR", {
-          style: "currency",
-          currency: "BRL",
-        }),
+      render: (row) => formatCurrency(row.preco),
     },
     { header: "Duração (min)", accessor: "duracao" },
     {

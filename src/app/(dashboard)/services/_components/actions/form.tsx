@@ -4,14 +4,7 @@ import { Controller, useFormContext } from "react-hook-form";
 import { ServiceInput } from "@/types/service";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { CategorySelect } from "@/components/common/category-select";
+import { CategorySelect } from "@/components/common/comon-ui/category-select";
 
 interface ServiceFormProps {
   loading: boolean;
