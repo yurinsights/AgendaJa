@@ -4,6 +4,8 @@ import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { ModeToggle } from "../ui/theme-toggle";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
+import Image from "next/image";
 
 const namedRoutes: Record<string, string> = {
   "/": "Dashboard",
@@ -20,7 +22,17 @@ export function SiteHeader() {
           orientation="vertical"
           className="mx-2 data-[orientation=vertical]:h-4"
         />
-        <h1 className="text-base font-medium">{title}</h1>
+        <Link href="/" className="md:hidden flex items-center gap-1 flex-row">
+          <Image src="/IconeLogo.png" alt="Logo" width={25} height={30} />
+          <span className="text-[14px] text-[#00AEEF] font-semibold">
+            AgendAí
+          </span>
+        </Link>
+        <Separator
+          orientation="vertical"
+          className="md:hidden mx-2 data-[orientation=vertical]:h-4"
+        />
+        <h1 className="text-[14px] font-medium">{title}</h1>
         <div className="ml-auto flex items-center gap-2">
           <ModeToggle />
         </div>

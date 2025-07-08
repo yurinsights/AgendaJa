@@ -30,9 +30,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               asChild
               className="data-[slot=sidebar-menu-button]:!p-1.5 bg-transparent hover:bg-transparent active:bg-transparent focus:bg-transparent"
             >
-              <Link href="/">
+              <Link href="/" className="mt-1 md:mt-0">
                 <Image src="/IconeLogo.png" alt="Logo" width={30} height={30} />
-                <span className="text-base text-[#00AEEF] font-semibold">Agenda já</span>
+                <span className="text-base text-[#00AEEF] font-semibold">AgendAí</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>

@@ -27,7 +27,7 @@ export const navigationData = {
     },
     {
       title: "Funcionários",
-      url: "#",
+      url: "/employees",
       icon: IconUsers,
     },
     {
