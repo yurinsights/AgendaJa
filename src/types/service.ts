@@ -1,9 +1,9 @@
 export type ServiceInput = {
   nome: string;
-  telefone: string;
-  email?: string;
-  endereco?: string;
-  cpf?: string;
+  descricao?: string;
+  preco?: number;        
+  duracao?: number;      
+  categoriaId?: string; 
 };
 
 export type Service = ServiceInput & {
