@@ -3,6 +3,7 @@ import {
   IconDashboard,
   IconHelp,
   IconSettings,
+  IconTag,
   IconTools,
   IconUser,
   IconUsers,
@@ -29,6 +30,11 @@ export const navigationData = {
       title: "Funcionários",
       url: "/employees",
       icon: IconUsers,
+    },
+    {
+      title: "Categorias",
+      url: "/categories",
+      icon: IconTag,
     },
     {
       title: "Serviços",

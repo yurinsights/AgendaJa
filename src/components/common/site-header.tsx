@@ -12,6 +12,9 @@ const namedRoutes: Record<string, string> = {
   "/customers": "Clientes",
   "/employees": "Funcionários",
   "/schedules": "Agendamentos",
+  "/services": "Serviços",
+  "/settings": "Configurações",
+  "/categories": "Categorias",
 };
 export function SiteHeader() {
   const pathname = usePathname();
