@@ -18,36 +18,30 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
-      <body>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="dark"
+      enableSystem
+      disableTransitionOnChange
+    >
+      <UserProvider>
+        <SidebarProvider
+          defaultOpen
+          style={
+            {
+              "--sidebar-width": "calc(var(--spacing) * 72)",
+              "--header-height": "calc(var(--spacing) * 12)",
+            } as React.CSSProperties
+          }
         >
-          <UserProvider>
-            <SidebarProvider
-              defaultOpen
-              style={
-                {
-                  "--sidebar-width": "calc(var(--spacing) * 72)",
-                  "--header-height": "calc(var(--spacing) * 12)",
-                } as React.CSSProperties
-              }
-            >
-              <AppSidebar variant="inset" />
-              <SidebarInset>
-                <SiteHeader />
-                {children}
-                <Toaster
-                  position="bottom-right"
-                />
-              </SidebarInset>
-            </SidebarProvider>
-          </UserProvider>
-        </ThemeProvider>
-      </body>
-    </html>
+          <AppSidebar variant="inset" />
+          <SidebarInset>
+            <SiteHeader />
+            {children}
+            <Toaster position="bottom-right" />
+          </SidebarInset>
+        </SidebarProvider>
+      </UserProvider>
+    </ThemeProvider>
   );
 }
