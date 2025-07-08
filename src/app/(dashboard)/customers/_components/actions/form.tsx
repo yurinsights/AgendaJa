@@ -41,8 +41,8 @@ export function Form({ loading = false }: CustomerFormProps) {
           render={({ field }) => (
             <IMaskInput
               {...field}
-              mask="ex: (00) 00000-0000"
-              placeholder="(99) 99999-9999"
+              mask="(00) 00000-0000"
+              placeholder="ex: (99) 99999-9999"
               className="input"
               unmask={true}
             />

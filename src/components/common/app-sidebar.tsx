@@ -17,6 +17,7 @@ import {
 import { navigationData as data } from "@/constants/navigationData"
 import Link from "next/link"
 import { IconInnerShadowTop } from "@tabler/icons-react"
+import Image from "next/image"
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
@@ -29,8 +30,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               asChild
               className="data-[slot=sidebar-menu-button]:!p-1.5 bg-transparent hover:bg-transparent active:bg-transparent focus:bg-transparent"
             >
-              <Link href="#">
-                <IconInnerShadowTop className="!size-5" />
+              <Link href="/">
+                <Image src="/IconeLogo.png" alt="Logo" width={30} height={30} />
                 <span className="text-base text-[#00AEEF] font-semibold">Agenda já</span>
               </Link>
             </SidebarMenuButton>

@@ -1,6 +1,6 @@
 'use client';
 
-import { SectionCards } from "@/components/sections/cards-section";
+import { SectionCards } from "@/app/(dashboard)/(home)/_components/cards-section";
 import { CustomerTable } from "@/components/data-display/customer-table";
 import { HeadingText } from "@/components/ui/text";
 import { ButtonLink } from "@/components/ui/button";
