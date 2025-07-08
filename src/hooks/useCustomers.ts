@@ -5,7 +5,7 @@ import {
   collection,
   onSnapshot,
   query,
-  addDoc, 
+  addDoc,
   deleteDoc,
   updateDoc,
   doc,
@@ -14,10 +14,12 @@ import { db } from "@/lib/firebaseconfig"
 import { useUser } from "@/context/user-context"
 import type { Customer, CustomerInput } from "@/types/customer"
 
+import { toast } from "sonner" 
+
 export function useCustomers() {
   const { user } = useUser()
   const [customers, setCustomers] = useState<Customer[]>([])
-  const [loading, setLoading] = useState(true) 
+  const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
   const [isAdding, setIsAdding] = useState(false)
@@ -31,7 +33,7 @@ export function useCustomers() {
       return
     }
 
-    setLoading(true) 
+    setLoading(true)
     setError(null)
 
     const customersCollectionRef = collection(db, "estabelecimento", user.uid, "clientes")
@@ -51,39 +53,44 @@ export function useCustomers() {
       (err) => {
         console.error("Erro ao buscar clientes:", err)
         setError("Erro ao buscar clientes. Por favor, tente novamente.")
+        toast.error("Erro ao buscar clientes. Por favor, tente novamente.") 
         setLoading(false)
       },
     )
 
     return () => unsubscribe()
-  }, [user]) 
+  }, [user])
 
   const adicionarCustomer = useCallback(
     async (customer: CustomerInput) => {
       if (!user?.uid) {
         setError("Usuário não autenticado para adicionar cliente.")
+        toast.error("Usuário não autenticado para adicionar cliente.")
         return
       }
       setIsAdding(true)
-      setError(null) 
+      setError(null)
       try {
         const customersCollectionRef = collection(db, "estabelecimento", user.uid, "clientes")
         await addDoc(customersCollectionRef, customer)
-       
+        toast.success("Cliente adicionado com sucesso!") 
       } catch (err) {
         console.error("Erro ao adicionar cliente:", err)
         setError("Erro ao adicionar cliente. Por favor, tente novamente.")
-        throw err 
+        toast.error("Erro ao adicionar cliente. Por favor, tente novamente.")
+        throw err
       } finally {
         setIsAdding(false)
       }
     },
     [user],
-  ) 
+  )
+
   const atualizarCustomer = useCallback(
     async (id: string, dados: Partial<CustomerInput>) => {
       if (!user?.uid) {
         setError("Usuário não autenticado para atualizar cliente.")
+        toast.error("Usuário não autenticado para atualizar cliente.")
         return
       }
       setIsUpdating(true)
@@ -91,9 +98,11 @@ export function useCustomers() {
       try {
         const docRef = doc(db, "estabelecimento", user.uid, "clientes", id)
         await updateDoc(docRef, dados)
+        toast.success("Cliente atualizado com sucesso!") 
       } catch (err) {
         console.error("Erro ao atualizar cliente:", err)
         setError("Erro ao atualizar cliente. Por favor, tente novamente.")
+        toast.error("Erro ao atualizar cliente. Por favor, tente novamente.") 
         throw err
       } finally {
         setIsUpdating(false)
@@ -101,10 +110,12 @@ export function useCustomers() {
     },
     [user],
   )
+
   const excluirCustomer = useCallback(
     async (id: string) => {
       if (!user?.uid) {
         setError("Usuário não autenticado para excluir cliente.")
+        toast.error("Usuário não autenticado para excluir cliente.")
         return
       }
       setIsDeleting(true)
@@ -112,16 +123,19 @@ export function useCustomers() {
       try {
         const docRef = doc(db, "estabelecimento", user.uid, "clientes", id)
         await deleteDoc(docRef)
+        toast.success("Cliente excluído com sucesso!") 
       } catch (err) {
         console.error("Erro ao excluir cliente:", err)
         setError("Erro ao excluir cliente. Por favor, tente novamente.")
+        toast.error("Erro ao excluir cliente. Por favor, tente novamente.") 
         throw err
       } finally {
         setIsDeleting(false)
       }
     },
     [user],
-  ) 
+  )
+
   const memoizedReturn = useMemo(
     () => ({
       customers,

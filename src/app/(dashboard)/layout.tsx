@@ -5,6 +5,7 @@ import { AppSidebar } from "@/components/common/app-sidebar";
 import { SiteHeader } from "@/components/common/site-header";
 import { ThemeProvider } from "@/context/theme-provider";
 import { UserProvider } from "@/context/user-context";
+import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -39,6 +40,9 @@ export default function RootLayout({
               <SidebarInset>
                 <SiteHeader />
                 {children}
+                <Toaster
+                  position="bottom-right"
+                />
               </SidebarInset>
             </SidebarProvider>
           </UserProvider>

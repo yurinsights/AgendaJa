@@ -1,6 +1,5 @@
-import { Container } from "@/components/common/container";
 import { SectionCards } from "@/components/sections/cards-section";
-import { ClientTable } from "@/components/data-display/customer-table";
+import { CustomerTable } from "@/components/data-display/customer-table";
 import { HeadingText } from "@/components/ui/text";
 import { ButtonLink } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -19,7 +18,7 @@ export function DashboardSection() {
 
         <ButtonLink variant="default" href="/customers">Ver Tudo</ButtonLink>
       </div>
-      <ClientTable paginated={true} itemsPerPage={10} />
+      <CustomerTable paginated={true} itemsPerPage={10} />
     </>
   );
 }
