@@ -7,11 +7,22 @@ import { OpenModal } from "./customer-actions/open-modal";
 import { Customer } from "@/types/customer";
 import { Button } from "../ui/button";
 import { useCustomers } from "@/hooks/useCustomers";
+import {
+  DialogContent,
+  DialogHeader,
+  Dialog,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "../ui/dialog";
 export function CustomerSection() {
-  const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
+  const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(
+    null
+  );
   const [modalOpen, setModalOpen] = useState(false);
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 
-  const { excluirCustomer } = useCustomers();
+  const { customers, excluirCustomer } = useCustomers();
 
   const handleEdit = (customer: Customer) => {
     setSelectedCustomer(customer);
@@ -23,9 +34,21 @@ export function CustomerSection() {
     setSelectedCustomer(null);
   };
 
+  const handleDeleteFromTable = (customerId: string): Promise<void> => {
+    return new Promise((resolve) => {
+      const customer = customers.find((c) => c.id === customerId);
+      if (!customer) return resolve();
+
+      setSelectedCustomer(customer);
+      setDeleteModalOpen(true);
+      resolve();
+    });
+  };
+
   const handleDelete = async (customerId: string) => {
     try {
       await excluirCustomer(customerId);
+      setDeleteModalOpen(false);
     } catch (err) {
       console.error("Erro ao excluir:", err);
     }
@@ -35,22 +58,44 @@ export function CustomerSection() {
     <>
       <div className="flex flex-wrap flex-row justify-between">
         <HeadingText>Clientes</HeadingText>
-        <Button onClick={() => { setSelectedCustomer(null); setModalOpen(true); }}>
+        <Button
+          onClick={() => {
+            setSelectedCustomer(null);
+            setModalOpen(true);
+          }}
+        >
           Novo Cliente
         </Button>
       </div>
 
-      <CustomerTable 
-        paginated={true} 
-        itemsPerPage={20} 
-        onEdit={handleEdit} 
-        
+      <CustomerTable
+        paginated={true}
+        itemsPerPage={20}
+        onEdit={handleEdit}
+        onDelete={handleDeleteFromTable}
       />
 
-      <OpenModal 
-        customer={selectedCustomer} 
-        open={modalOpen} 
-        onOpenChange={handleCloseModal} 
+      <Dialog open={deleteModalOpen} onOpenChange={setDeleteModalOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Excluir Cliente</DialogTitle>
+          </DialogHeader>
+          <DialogDescription>
+            Tem certeza que deseja excluir esse cliente? Esta ação é irreversível.
+          </DialogDescription>
+          <DialogFooter>
+            <Button variant="secondary" onClick={() => setDeleteModalOpen(false)}>Cancelar</Button>
+            <Button onClick={() => handleDelete(selectedCustomer!.id!)}>
+              Excluir
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <OpenModal
+        customer={selectedCustomer}
+        open={modalOpen}
+        onOpenChange={handleCloseModal}
       />
     </>
   );

@@ -15,7 +15,7 @@ interface CustomerTableProps {
   paginated?: boolean;
   itemsPerPage?: number;
   onEdit?: (customer: Customer) => void;
-  onDelete?: (customerId: string) => Promise<void>;
+  onDelete?: (customerId: string) => void;
 }
 
 export function CustomerTable({
