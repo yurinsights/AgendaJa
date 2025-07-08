@@ -37,7 +37,7 @@ export function NavMain({
                 <Link href={item.url}>
                   <SidebarMenuButton
                     className={cn(
-                      "py-5 cursor-pointer hover:bg-accent-secondary transition-all",
+                      "py-5 cursor-pointer active:bg-accent-secondary hover:bg-accent-secondary transition-all",
                       isActive && "bg-primary text-white font-semibold hover:bg-primary/90"
                     )}
                     tooltip={item.title}

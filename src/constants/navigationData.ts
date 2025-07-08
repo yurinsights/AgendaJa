@@ -3,9 +3,10 @@ import {
   IconDashboard,
   IconHelp,
   IconSettings,
+  IconTools,
   IconUser,
   IconUsers,
-} from "@tabler/icons-react"
+} from "@tabler/icons-react";
 
 export const navigationData = {
   user: {
@@ -25,28 +26,32 @@ export const navigationData = {
       icon: IconUser,
     },
     {
-      title: "Agendamentos",
-      url: "#",
-      icon: IconChartBar,
-    },
-    {
       title: "Funcionários",
       url: "#",
       icon: IconUsers,
+    },
+    {
+      title: "Serviços",
+      url: "/services",
+      icon: IconTools,
+    },
+    {
+      title: "Agendamentos",
+      url: "#",
+      icon: IconChartBar,
     },
   ],
 
   navSecondary: [
     {
-      title: "Settings",
+      title: "Configurações",
       url: "#",
       icon: IconSettings,
     },
     {
-      title: "Get Help",
+      title: "Ajuda",
       url: "#",
       icon: IconHelp,
     },
   ],
- 
-}
+};
