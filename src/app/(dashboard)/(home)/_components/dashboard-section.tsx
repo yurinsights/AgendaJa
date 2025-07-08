@@ -1,7 +1,7 @@
 'use client';
 
 import { SectionCards } from "@/app/(dashboard)/(home)/_components/cards-section";
-import { CustomerTable } from "@/components/data-display/customer-table";
+import { CustomerDisplay } from "@/components/data-display/customer-display";
 import { HeadingText } from "@/components/ui/text";
 import { ButtonLink } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -27,7 +27,7 @@ export function DashboardSection() {
           Ver Tudo
         </ButtonLink>
       </div>
-      <CustomerTable paginated={true} itemsPerPage={10} />
+      <CustomerDisplay paginated={true} itemsPerPage={10} />
     </>
   );
 }

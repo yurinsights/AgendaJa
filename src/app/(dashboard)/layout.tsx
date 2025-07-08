@@ -29,7 +29,7 @@ export default function RootLayout({
           defaultOpen
           style={
             {
-              "--sidebar-width": "calc(var(--spacing) * 72)",
+              "--sidebar-width": "calc(var(--spacing) * 70)",
               "--header-height": "calc(var(--spacing) * 12)",
             } as React.CSSProperties
           }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CustomerTable } from "@/components/data-display/customer-table";
+import { CustomerDisplay } from "@/components/data-display/customer-display";
 import { HeadingText } from "@/components/ui/text";
 import { OpenModal } from "./actions/open-modal";
 import { Customer } from "@/types/customer";
@@ -34,7 +34,7 @@ export function CustomerSection() {
     setSelectedCustomer(null);
   };
 
-  const handleDeleteFromTable = (customerId: string): Promise<void> => {
+  const handleDeleteFromDisplay = (customerId: string): Promise<void> => {
     return new Promise((resolve) => {
       const customer = customers.find((c) => c.id === customerId);
       if (!customer) return resolve();
@@ -68,11 +68,11 @@ export function CustomerSection() {
         </Button>
       </div>
 
-      <CustomerTable
+      <CustomerDisplay
         paginated={true}
         itemsPerPage={20}
         onEdit={handleEdit}
-        onDelete={handleDeleteFromTable}
+        onDelete={handleDeleteFromDisplay}
       />
 
       <Dialog open={deleteModalOpen} onOpenChange={setDeleteModalOpen}>
