@@ -1,6 +1,6 @@
 import { Container } from "@/components/common/container";
 import { SectionCards } from "@/components/sections/cards-section";
-import { ClientTable } from "@/components/data-display/client-table";
+import { ClientTable } from "@/components/data-display/customer-table";
 import { HeadingText } from "@/components/ui/text";
 import { ButtonLink } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";

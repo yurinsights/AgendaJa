@@ -11,15 +11,19 @@ const columns: { header: string; accessor: keyof Customer }[] = [
   { header: "Telefone", accessor: "telefone" },
 ] as const;
 
-interface ClientTableProps {
+interface CustomerTableProps {
   paginated?: boolean;
   itemsPerPage?: number;
+  onEdit?: (customer: Customer) => void;
+  onDelete?: (customerId: string) => Promise<void>;
 }
 
-export function ClientTable({
+export function CustomerTable({
   paginated = false,
   itemsPerPage = 0,
-}: ClientTableProps) {
+  onEdit,
+  onDelete,
+}: CustomerTableProps) {
   const { customers, loading } = useCustomers();
 
   if (loading) return <p>Carregando...</p>;
@@ -30,8 +34,8 @@ export function ClientTable({
       itemsPerPage={itemsPerPage}
       columns={columns}
       data={customers}
-      onEdit={(row) => console.log("Editar:", row)}
-      onDelete={(row) => console.log("Excluir:", row)}
+      onEdit={(row) => onEdit && onEdit(row)}
+      onDelete={(row) => onDelete && onDelete(row.id)}
     />
   );
 }
