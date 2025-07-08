@@ -1,17 +1,18 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { useState } from "react";
 import { useCustomers } from "@/hooks/useCustomers";
 import { CustomerInput, Customer } from "@/types/customer";
-import { Form as CustomerForm } from "@/components/sections/customer-actions/form";
+import { Form } from "@/components/sections/customer-actions/form";
+import { Button } from "@/components/ui/button";
+import { useForm, FormProvider } from "react-hook-form";
 
 interface OpenModalProps {
   customer?: Customer | null;
@@ -31,14 +32,25 @@ export function OpenModal({
     isUpdating,
   } = useCustomers();
 
-  const handleSubmit = async (data: CustomerInput) => {
+  const methods = useForm<CustomerInput>({
+    defaultValues: customer ?? {
+      nome: "",
+      telefone: "",
+      email: "",
+    },
+  });
+
+  const { handleSubmit, reset } = methods;
+
+  const onSubmit = async (data: CustomerInput) => {
     try {
       if (customer) {
         await atualizarCustomer(customer.id, data);
       } else {
         await adicionarCustomer(data);
       }
-      onOpenChange(false); // Fecha modal após salvar
+      onOpenChange(false);
+      reset(); 
     } catch (err) {
       console.error("Erro ao salvar:", err);
     }
@@ -54,11 +66,25 @@ export function OpenModal({
           </DialogDescription>
         </DialogHeader>
 
-        <CustomerForm
-          initialData={customer ?? undefined}
-          onSubmit={handleSubmit}
-          loading={isAdding || isUpdating}
-        />
+        <FormProvider {...methods}>
+          <Form loading={isAdding || isUpdating} />
+        </FormProvider>
+
+        <DialogFooter>
+          <Button variant="secondary" onClick={() => onOpenChange(false)}>
+            Cancelar
+          </Button>
+          <Button
+            onClick={handleSubmit(onSubmit)}
+            disabled={isAdding || isUpdating}
+          >
+            {isAdding || isUpdating
+              ? "Salvando Informações..."
+              : customer
+              ? "Salvar Alterações"
+              : "Cadastrar Cliente"}
+          </Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );
