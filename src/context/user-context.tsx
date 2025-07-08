@@ -8,7 +8,7 @@ import React, {
   ReactNode,
 } from "react";
 import { onAuthStateChanged, User as FirebaseUser } from "firebase/auth";
-import { doc, getDoc } from "firebase/firestore";
+import { doc, onSnapshot } from "firebase/firestore";
 import { auth, db } from "@/lib/firebaseconfig";
 import { useRouter } from "next/navigation";
 
@@ -45,38 +45,41 @@ export function UserProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      console.log("onAuthStateChanged -> firebaseUser:", firebaseUser);
+    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
       setLoading(true);
       setUser(firebaseUser);
       setUserData(null);
       setError(null);
 
       if (firebaseUser) {
-        try {
-          const docRef = doc(db, "estabelecimento", firebaseUser.uid);
-          const docSnap = await getDoc(docRef);
-          if (docSnap.exists()) {
-            console.log("Dados Firestore do usuário:", docSnap.data());
-            setUserData(docSnap.data() as UserData);
-          } else {
-            console.warn(
-              "Documento não encontrado para uid:",
-              firebaseUser.uid
-            );
-            setError("Dados do estabelecimento não encontrados.");
+        const docRef = doc(db, "estabelecimento", firebaseUser.uid);
+        const unsubscribeDoc = onSnapshot(
+          docRef,
+          (docSnap) => {
+            if (docSnap.exists()) {
+              setUserData(docSnap.data() as UserData);
+            } else {
+              setError("Dados do estabelecimento não encontrados.");
+              setUserData(null);
+            }
+            setLoading(false);
+          },
+          (err) => {
+            console.error("Erro ao ouvir dados do estabelecimento:", err);
+            setError("Erro ao ouvir dados do estabelecimento.");
             setUserData(null);
+            setLoading(false);
           }
-        } catch (err) {
-          console.error("Erro ao buscar dados do estabelecimento:", err);
-          setError("Erro ao buscar dados do estabelecimento.");
-          setUserData(null);
-        }
+        );
+
+        return () => {
+          unsubscribeDoc();
+          unsubscribe();
+        };
       } else {
         setUserData(null);
-        setError(null);
+        setLoading(false);
       }
-      setLoading(false);
     });
 
     return () => unsubscribe();

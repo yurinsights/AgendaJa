@@ -38,7 +38,7 @@ export default function RootLayout({
           <SidebarInset>
             <SiteHeader />
             {children}
-            <Toaster position="bottom-right" />
+            <Toaster closeButton richColors position="bottom-right"  />
           </SidebarInset>
         </SidebarProvider>
       </UserProvider>

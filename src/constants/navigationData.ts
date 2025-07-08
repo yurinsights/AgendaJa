@@ -48,16 +48,5 @@ export const navigationData = {
     },
   ],
 
-  navSecondary: [
-    {
-      title: "Configurações",
-      url: "#",
-      icon: IconSettings,
-    },
-    {
-      title: "Ajuda",
-      url: "#",
-      icon: IconHelp,
-    },
-  ],
+ 
 };
