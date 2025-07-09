@@ -42,7 +42,7 @@ export function CustomerDisplay({
   onDelete,
 }: CustomerDisplayProps) {
   const { customers, loading } = useCustomers();
-
+  const showActions = onEdit || onDelete;
   if (loading) return <p>Carregando...</p>;
 
   return (
@@ -58,7 +58,7 @@ export function CustomerDisplay({
                 </div>
 
                 <div className="flex flex-row gap-1">
-                  {onEdit && (
+                  {showActions && onEdit && (
                     <Button
                       onClick={() => onEdit(customer)}
                       variant="secondary"
@@ -66,7 +66,7 @@ export function CustomerDisplay({
                       <Edit2 />
                     </Button>
                   )}
-                  {onDelete && (
+                  {showActions && onDelete && (
                     <Button
                       onClick={() => onDelete(customer.id)}
                       variant="destructive"
@@ -93,8 +93,10 @@ export function CustomerDisplay({
           itemsPerPage={itemsPerPage}
           columns={columns}
           data={customers}
-          onEdit={(row) => onEdit && onEdit(row)}
-          onDelete={(row) => onDelete && onDelete(row.id)}
+          onEdit={showActions ? (row) => onEdit && onEdit(row) : undefined}
+          onDelete={
+            showActions ? (row) => onDelete && onDelete(row.id) : undefined
+          }
         />
       </div>
     </>

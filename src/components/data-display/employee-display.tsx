@@ -44,7 +44,7 @@ export function EmployeeDisplay({
   onDelete,
 }: EmployeeDisplayProps) {
   const { employees, loading } = useEmployees();
-
+  const showActions = onEdit || onDelete;
   if (loading) return <p>Carregando...</p>;
 
   return (
@@ -60,7 +60,7 @@ export function EmployeeDisplay({
                 </div>
 
                 <div className="flex flex-row gap-1">
-                  {onEdit && (
+                  {showActions && onEdit && (
                     <Button
                       onClick={() => onEdit(employee)}
                       variant="secondary"
@@ -68,7 +68,7 @@ export function EmployeeDisplay({
                       <Edit2 />
                     </Button>
                   )}
-                  {onDelete && (
+                  {showActions && onDelete && (
                     <Button
                       onClick={() => onDelete(employee.id)}
                       variant="destructive"
@@ -95,8 +95,10 @@ export function EmployeeDisplay({
           itemsPerPage={itemsPerPage}
           columns={columns}
           data={employees}
-          onEdit={(row) => onEdit && onEdit(row)}
-          onDelete={(row) => onDelete && onDelete(row.id)}
+          onEdit={showActions ? (row) => onEdit && onEdit(row) : undefined}
+          onDelete={
+            showActions ? (row) => onDelete && onDelete(row.id) : undefined
+          }
         />
       </div>
     </>

@@ -10,7 +10,6 @@ import {
   updateDoc,
   doc,
   serverTimestamp,
-  where,
 } from "firebase/firestore";
 import { db } from "@/lib/firebaseconfig";
 import { useUser } from "@/context/user-context";
@@ -46,8 +45,7 @@ export function useSchedules() {
       user.uid,
       "agendamentos" 
     );
-    
-    const q = query(schedulesCollectionRef, where("status", "==", "confirmado"));
+    const q = query(schedulesCollectionRef);
 
     const unsubscribe = onSnapshot(
       q,

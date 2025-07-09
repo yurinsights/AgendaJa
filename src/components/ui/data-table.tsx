@@ -65,7 +65,7 @@ export function DataTable<T extends { id: string | number }>({
             <TableRow key={row.id}>
               {columns.map((col) => (
                 <TableCell
-                  className={`py-2.5 ${col.className ?? ""}`}
+                  className={`py-3.5 ${col.className ?? ""}`}
                   key={String(col.accessor)}
                 >
                   {col.render ? col.render(row) : String(row[col.accessor])}
