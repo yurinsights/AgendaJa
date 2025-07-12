@@ -63,6 +63,16 @@ export function EditEstabelecimentoModal({
     reset(data);
   };
 
+  const diasDaSemana = [
+    "domingo",
+    "segunda",
+    "terca",
+    "quarta",
+    "quinta",
+    "sexta",
+    "sabado",
+  ] as const;
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
@@ -96,13 +106,15 @@ export function EditEstabelecimentoModal({
                 unmask={true}
               />
             </div>
-            <div className="flex flex-col gap-2">
-              <Label>Rua</Label>
-              <Input {...register("infos.rua")} />
-            </div>
-            <div className="flex flex-col gap-2">
-              <Label>Número</Label>
-              <Input {...register("infos.numero")} />
+            <div className="grid grid-cols-2 gap-2">
+              <div className="flex flex-col gap-2">
+                <Label>Rua</Label>
+                <Input {...register("infos.rua")} />
+              </div>
+              <div className="flex flex-col gap-2">
+                <Label>Número</Label>
+                <Input {...register("infos.numero")} />
+              </div>
             </div>
             <div className="flex flex-col gap-2">
               <Label>Cidade</Label>
@@ -120,7 +132,7 @@ export function EditEstabelecimentoModal({
             <legend className="text-lg font-semibold">
               Especificações de Funcionamento
             </legend>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-3 sm:grid-cols-3 gap-4">
               <div className="flex flex-col gap-2">
                 <Label>Horário Início</Label>
                 <Input type="time" {...register("business.horario_inicio")} />
@@ -138,6 +150,32 @@ export function EditEstabelecimentoModal({
               </div>
             </div>
           </fieldset>
+
+          <div className="flex flex-col">
+            <Label className="text-lg">Dias de Funcionamento</Label>
+            <p className="text-xs text-foreground/70 mb-3">
+              Marque os dias de funcionamento do seu estabelecimento.
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                "domingo",
+                "segunda",
+                "terca",
+                "quarta",
+                "quinta",
+                "sexta",
+                "sabado",
+              ].map((dia) => (
+                <label key={dia} className="flex items-center space-x-2">
+                  <input
+                    type="checkbox"
+                    {...register(`business.dias_funcionamento.${dia}` as const)}
+                  />
+                  <span className="capitalize">{dia}</span>
+                </label>
+              ))}
+            </div>
+          </div>
 
           <DialogFooter className="pt-4">
             <Button

@@ -9,8 +9,8 @@ import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
   title: {
-    template: '%s | AgendAí',
-    default: 'AgendAí - Sistema de Agendamentos',
+    template: '%s | Agendaí - Adminstrador',
+    default: 'Agendaí - Sistema de Agendamentos',
   },
   description: "Sistema completo de agendamentos para seu negócio",
 }

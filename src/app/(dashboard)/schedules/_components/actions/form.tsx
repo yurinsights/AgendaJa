@@ -70,7 +70,7 @@ export function Form({ loading = false }: FormProps) {
         <Controller
           name="data"
           control={control}
-          rules={{ required: true, pattern: /^\d{2}\/\d{2}\/\d{4}$/ }}
+          rules={{ required: true }}
           render={({ field }) => (
             <Input
               {...field}
