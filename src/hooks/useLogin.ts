@@ -1,7 +1,9 @@
 import { useRouter } from "next/navigation";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "@/lib/firebaseconfig";
+import { auth, db } from "@/lib/firebaseconfig";
 import { useState } from "react";
+import { toast } from "sonner";
+import { doc, getDoc } from "firebase/firestore";
 
 export function useLogin() {
   const [loading, setLoading] = useState(false);
@@ -12,9 +14,29 @@ export function useLogin() {
     setLoading(true);
     setError(null);
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      const userCredential = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+      const uuid = userCredential.user.uid;
 
-      router.push("/");
+      const docRef = doc(db, "estabelecimento", uuid);
+      const docSnap = await getDoc(docRef);
+
+      if (docSnap.exists()) {
+        const data = docSnap.data();
+        if (data.blocked === true) {
+          toast.error(
+            "Login recusado. Entre em contato com o suporte para mais informações."
+          );
+          return;
+        } else {
+          toast.success("Login efetuado com sucesso.");
+          return router.push("/");
+        }
+      }
+      
     } catch (e) {
       setError("Email ou senha inválidos.");
     } finally {

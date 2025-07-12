@@ -72,6 +72,21 @@ export function Form({ loading = false }: FormProps) {
           control={control}
           rules={{ required: true, pattern: /^\d{2}\/\d{2}\/\d{4}$/ }}
           render={({ field }) => (
+            <Input
+              {...field}
+              type="date"
+              placeholder="dd/mm/yyyy"
+              min={new Date().toISOString().split("T")[0]}
+            />
+          )}
+        />
+      {/* <div className="flex flex-col gap-2">
+        <Label>Data</Label>
+        <Controller
+          name="data"
+          control={control}
+          rules={{ required: true, pattern: /^\d{2}\/\d{2}\/\d{4}$/ }}
+          render={({ field }) => (
             <IMaskInput
               {...field}
               mask="00/00/0000"
@@ -81,7 +96,7 @@ export function Form({ loading = false }: FormProps) {
               unmask={true}
             />
           )}
-        />
+        /> */}
         {errors.data && (
           <p className="text-red-500 text-sm">
             Data obrigatória no formato dd/mm/yyyy

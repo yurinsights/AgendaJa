@@ -1,20 +1,43 @@
 "use client";
 
 import { SectionCards } from "@/app/(dashboard)/(home)/_components/cards-section";
-import { DescriptionText, HeadingText} from "@/components/ui/text";
-import { ButtonLink } from "@/components/ui/button";
+import { DescriptionText, HeadingText } from "@/components/ui/text";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { useUser } from "@/context/user-context";
 import { useCustomers } from "@/hooks/useCustomers";
 import { useEmployees } from "@/hooks/useEmployees";
 import { useConfirmedSchedules } from "@/hooks/useConfirmedSchedules";
 import { EmployeeDisplay } from "@/components/data-display/employee-display";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useState } from "react";
+import { toast } from "sonner";
+import { Copy } from "lucide-react";
 
 export function DashboardSection() {
   const { userData } = useUser();
   const { customerCount } = useCustomers();
   const { employeeCount } = useEmployees();
   const { confirmedSchedules } = useConfirmedSchedules();
+  const [copied, setCopied] = useState(false);
+
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "";
+  const id = userData?.id;
+  const name = userData?.infos.nome;
+
+  const fullUrl = `${baseUrl}/estabelecimento/${id}`;
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(fullUrl);
+      setCopied(true);
+      toast.success("URL copiada para a área de transferência.");
+      setTimeout(() => setCopied(false), 2000);
+    } catch (error) {
+      toast.error("Erro ao copiar a URL.");
+    }
+  };
   return (
     <>
       <HeadingText>
@@ -30,6 +53,22 @@ export function DashboardSection() {
         employeeCount={employeeCount}
         scheduleCount={confirmedSchedules.length}
       />
+
+      <div className="flex flex-col gap-2 relative">
+        <Label>Sua URL</Label>
+        <div className="relative">
+          <Button
+            type="button"
+            size="icon"
+            variant="default"
+            onClick={handleCopy}
+            className="absolute h-11 w-11 left-0 rounded-r-none top-1/2 -translate-y-1/2"
+          >
+            <Copy size={16} />
+          </Button>
+          <Input readOnly value={fullUrl} disabled className="pl-15 h-11" />
+        </div>
+      </div>
 
       <Separator />
 

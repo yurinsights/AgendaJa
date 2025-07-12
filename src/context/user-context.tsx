@@ -13,6 +13,7 @@ import { auth, db } from "@/lib/firebaseconfig";
 import { useRouter } from "next/navigation";
 
 type UserData = {
+  id: string;
   infos: {
     nome: string;
     email: string;
@@ -75,7 +76,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
               const infos = data.infos || {};
               const business = data.business || {};
 
-              setUserData({ infos, business });
+              setUserData({ id: firebaseUser.uid, infos, business });
             } else {
               setError("Dados do estabelecimento não encontrados.");
               setUserData(null);
