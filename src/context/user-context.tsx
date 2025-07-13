@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 
 type UserData = {
   id: string;
+  plan?: "starter" | "pro" | "premium";
   infos: {
     nome: string;
     email: string;

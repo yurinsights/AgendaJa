@@ -32,7 +32,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             >
               <Link href="/" className="mt-1 md:mt-0">
                 <Image src="/IconeLogo.png" alt="Logo" width={30} height={30} />
-                <span className="text-base text-[#00AEEF] font-semibold">Agendaí</span>
+                <span className="text-base text-[#00AEEF] font-semibold">Agendajá</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>

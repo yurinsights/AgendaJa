@@ -72,7 +72,7 @@ export function DashboardSection() {
 
       <Separator />
 
-      <div className="flex md:flex-row items-center justify-between">
+      <div className="flex flex-col md:flex-row md:items-center justify-between">
         <div className="flex flex-col gap-1">
           <HeadingText>Lista de Funcionários</HeadingText>
           <DescriptionText>
@@ -80,9 +80,11 @@ export function DashboardSection() {
           </DescriptionText>
         </div>
 
-        <ButtonLink variant="default" href="/customers">
-          Ver Tudo
-        </ButtonLink>
+        <div className="mt-3 md:mt-0">
+          <ButtonLink variant="default" href="/customers">
+            Ver Tudo
+          </ButtonLink>
+        </div>
       </div>
       <EmployeeDisplay itemsPerPage={10} />
     </>
