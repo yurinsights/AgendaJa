@@ -85,11 +85,13 @@ export function useEmployees() {
         return;
       }
 
-      const limit = planLimits[userData?.plan || "starter"] || 6;
+      
+
+      const limit = planLimits[userData?.plano || "starter"] || 6;
 
       if (employeeCount >= limit) {
         setError(
-          `Limite de ${limit} funcionários atingido para o plano ${userData?.plan}.`
+          `Limite de ${limit} funcionários atingido para o plano ${userData?.plano}.`
         );
         toast.error(
           `Você atingiu o limite de ${limit} funcionários para o seu plano.`

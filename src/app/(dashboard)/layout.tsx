@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/common/site-header";
 import { ThemeProvider } from "@/context/theme-provider";
 import { UserProvider } from "@/context/user-context";
 import { Toaster } from "sonner";
+import BlockedDialog from "@/components/common/blocked-modal";
 
 export const metadata: Metadata = {
   title: {
@@ -28,6 +29,7 @@ export default function RootLayout({
       disableTransitionOnChange
     >
       <UserProvider>
+        <BlockedDialog /> 
         <SidebarProvider
           defaultOpen
           style={

@@ -17,7 +17,7 @@ import type { Schedule, ScheduleInput } from "@/types/schedule";
 import { toast } from "sonner";
 
 export function useSchedules() {
-  const { user } = useUser();
+  const { user, userData } = useUser();
   const [schedules, setSchedules] = useState<Schedule[]>([]);
   const [loading, setLoading] = useState(true);
   const [scheduleCount, setScheduleCount] = useState(0);
@@ -71,11 +71,29 @@ export function useSchedules() {
     return () => unsubscribe();
   }, [user]);
 
+  const planLimits = {
+    starter: 200,
+    pro: 500,
+    premium: 2000,
+  };
+
   const addSchedule = useCallback(
     async (schedule: ScheduleInput) => {
       if (!user?.uid) {
         setError("Usuário não autenticado para adicionar agendamento.");
         toast.error("Usuário não autenticado para adicionar agendamento.");
+        return;
+      }
+
+      const limit = planLimits[userData?.plano || "starter"] || 200;
+
+      if (scheduleCount >= limit) {
+        setError(
+          `Limite de ${limit} agendamentos atingido para o plano ${userData?.plano}.`
+        );
+        toast.error(
+          `Você atingiu o limite de ${limit} agendamentos para o seu plano.`
+        );
         return;
       }
 
@@ -130,8 +148,8 @@ export function useSchedules() {
         setIsAdding(false);
       }
     },
-    [user]
-  );
+    [user, userData?.plano, scheduleCount]);
+  
 
   const updateSchedule = useCallback(
     async (

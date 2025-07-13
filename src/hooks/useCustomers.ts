@@ -18,7 +18,7 @@ import type { Customer, CustomerInput } from "@/types/customer";
 import { toast } from "sonner";
 
 export function useCustomers() {
-  const { user } = useUser();
+  const { user, userData } = useUser();
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [loading, setLoading] = useState(true);
   // contar total de clientes
@@ -71,6 +71,12 @@ export function useCustomers() {
     return () => unsubscribe();
   }, [user]);
 
+  const planLimits = {
+    starter: 200,
+    pro: 500,
+    premium: 2000,
+  };
+
   const adicionarCustomer = useCallback(
     async (customer: CustomerInput) => {
       if (!user?.uid) {
@@ -78,8 +84,22 @@ export function useCustomers() {
         toast.error("Usuário não autenticado para adicionar cliente.");
         return;
       }
+
+      const limit = planLimits[userData?.plano || "starter"] || 200;
+
+      if (customerCount >= limit) {
+        setError(
+          `Limite de ${limit} clientes atingido para o plano ${userData?.plano}.`
+        );
+        toast.error(
+          `Você atingiu o limite de ${limit} clientes para o seu plano.`
+        );
+        return;
+      }
+
       setIsAdding(true);
       setError(null);
+
       try {
         const customersCollectionRef = collection(
           db,
@@ -101,7 +121,7 @@ export function useCustomers() {
         setIsAdding(false);
       }
     },
-    [user]
+    [user, customerCount, userData?.plano]
   );
 
   const atualizarCustomer = useCallback(

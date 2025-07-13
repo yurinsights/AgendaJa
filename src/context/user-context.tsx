@@ -14,7 +14,8 @@ import { useRouter } from "next/navigation";
 
 type UserData = {
   id: string;
-  plan?: "starter" | "pro" | "premium";
+  plano?: "starter" | "pro" | "premium";
+  blocked?: boolean;
   infos: {
     nome: string;
     email: string;
@@ -68,16 +69,25 @@ export function UserProvider({ children }: { children: ReactNode }) {
       setError(null);
 
       if (firebaseUser) {
-        const docRef = doc(db, "estabelecimento", firebaseUser.uid, "config", "specs");
-        const unsubscribeDoc = onSnapshot(
-          docRef,
+        const configRef = doc(db, "estabelecimento", firebaseUser.uid, "config", "specs");
+        const rootRef = doc(db, "estabelecimento", firebaseUser.uid);
+
+        const unsubscribeConfig = onSnapshot(
+          configRef,
           (docSnap) => {
             if (docSnap.exists()) {
               const data = docSnap.data();
               const infos = data.infos || {};
               const business = data.business || {};
+              const plano = data.plano || undefined;
 
-              setUserData({ id: firebaseUser.uid, infos, business });
+              setUserData((prev) => ({
+                id: firebaseUser.uid,
+                infos,
+                business,
+                plano,
+                blocked: prev?.blocked,
+              }));
             } else {
               setError("Dados do estabelecimento não encontrados.");
               setUserData(null);
@@ -85,14 +95,38 @@ export function UserProvider({ children }: { children: ReactNode }) {
             setLoading(false);
           },
           (err) => {
-            console.error("Erro ao ouvir dados do estabelecimento:", err);
+            console.error("Erro ao ouvir dados de specs:", err);
             setError("Erro ao ouvir dados do estabelecimento.");
             setUserData(null);
             setLoading(false);
           }
         );
 
-        return () => unsubscribeDoc();
+        const unsubscribeRoot = onSnapshot(
+          rootRef,
+          (docSnap) => {
+            if (docSnap.exists()) {
+              const data = docSnap.data();
+              const blocked = data.blocked ?? false;
+
+              setUserData((prev) => {
+                if (!prev) return null;
+                return {
+                  ...prev,
+                  blocked,
+                };
+              });
+            }
+          },
+          (err) => {
+            console.error("Erro ao ouvir dados do root:", err);
+          }
+        );
+
+        return () => {
+          unsubscribeConfig();
+          unsubscribeRoot();
+        };
       } else {
         setUserData(null);
         setLoading(false);
