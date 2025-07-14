@@ -40,13 +40,18 @@ export function DashboardSection() {
   };
   return (
     <>
-      <HeadingText>
-        Olá,{" "}
-        <span className="font-semibold text-primary">
-          {userData?.infos.nome}
-        </span>
-        !{" "}
-      </HeadingText>
+      <div className="flex flex-col gap-1.5">
+        <HeadingText>
+          Olá,{" "}
+          <span className="font-semibold text-primary">
+            {userData?.infos.nome}
+          </span>
+          !{" "}
+        </HeadingText>
+        <DescriptionText>
+          Aqui estão algumas métricas importantes sobre o seu estabelecimento.
+        </DescriptionText>
+      </div>
 
       <SectionCards
         customerCount={customerCount}
@@ -66,7 +71,7 @@ export function DashboardSection() {
           >
             <Copy size={16} />
           </Button>
-          <Input readOnly value={fullUrl} disabled className="pl-15 h-11" />
+          <Input readOnly value={fullUrl} className="pl-15 h-11" />
         </div>
       </div>
 
