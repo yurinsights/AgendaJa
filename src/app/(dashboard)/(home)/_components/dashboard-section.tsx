@@ -1,10 +1,12 @@
 "use client";
 
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useUser } from "@/context/user-context";
 import { SectionCards } from "@/app/(dashboard)/(home)/_components/cards-section";
 import { DescriptionText, HeadingText } from "@/components/ui/text";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { useUser } from "@/context/user-context";
 import { useCustomers } from "@/hooks/useCustomers";
 import { useEmployees } from "@/hooks/useEmployees";
 import { useConfirmedSchedules } from "@/hooks/useConfirmedSchedules";
@@ -16,16 +18,26 @@ import { toast } from "sonner";
 import { Copy } from "lucide-react";
 
 export function DashboardSection() {
-  const { userData } = useUser();
+  const { user, userData, loading } = useUser();
+  const router = useRouter();
+
   const { customerCount } = useCustomers();
   const { employeeCount } = useEmployees();
   const { confirmedSchedules } = useConfirmedSchedules();
   const [copied, setCopied] = useState(false);
 
+  useEffect(() => {
+    if (!loading && !user) {
+      router.replace("/login");
+    }
+  }, [user, loading, router]);
+
+  if (loading || !user) {
+    return null;
+  }
+
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "";
   const id = userData?.id;
-  const name = userData?.infos.nome;
-
   const fullUrl = `${baseUrl}/estabelecimento/${id}`;
 
   const handleCopy = async () => {
@@ -38,6 +50,7 @@ export function DashboardSection() {
       toast.error("Erro ao copiar a URL.");
     }
   };
+
   return (
     <>
       <div className="flex flex-col gap-1.5">

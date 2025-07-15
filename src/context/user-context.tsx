@@ -1,16 +1,17 @@
 "use client";
 
-import React, {
+import {
   createContext,
   useContext,
   useEffect,
   useState,
-  ReactNode,
+  type ReactNode,
 } from "react";
-import { onAuthStateChanged, User as FirebaseUser } from "firebase/auth";
+import { onAuthStateChanged, type User as FirebaseUser } from "firebase/auth";
 import { doc, onSnapshot } from "firebase/firestore";
 import { auth, db } from "@/lib/firebaseconfig";
 import { useRouter } from "next/navigation";
+import { useAuthToken } from "@/hooks/useAuthToken";
 
 type UserData = {
   id: string;
@@ -58,8 +59,8 @@ export function UserProvider({ children }: { children: ReactNode }) {
   const [userData, setUserData] = useState<UserData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
   const router = useRouter();
+  useAuthToken();
 
   useEffect(() => {
     const unsubscribeAuth = onAuthStateChanged(auth, (firebaseUser) => {
@@ -68,8 +69,23 @@ export function UserProvider({ children }: { children: ReactNode }) {
       setUserData(null);
       setError(null);
 
+      const hasAuthToken = document.cookie.includes("auth-token=");
+
+      if (!firebaseUser && !hasAuthToken) {
+        router.push("/login");
+        router.replace("/login");
+        setLoading(false);
+        return;
+      }
+
       if (firebaseUser) {
-        const configRef = doc(db, "estabelecimento", firebaseUser.uid, "config", "specs");
+        const configRef = doc(
+          db,
+          "estabelecimento",
+          firebaseUser.uid,
+          "config",
+          "specs"
+        );
         const rootRef = doc(db, "estabelecimento", firebaseUser.uid);
 
         const unsubscribeConfig = onSnapshot(
@@ -80,7 +96,6 @@ export function UserProvider({ children }: { children: ReactNode }) {
               const infos = data.infos || {};
               const business = data.business || {};
               const plano = data.plano || undefined;
-
               setUserData((prev) => ({
                 id: firebaseUser.uid,
                 infos,
@@ -108,14 +123,13 @@ export function UserProvider({ children }: { children: ReactNode }) {
             if (docSnap.exists()) {
               const data = docSnap.data();
               const blocked = data.blocked ?? false;
-
               setUserData((prev) => {
                 if (!prev) return null;
-                return {
-                  ...prev,
-                  blocked,
-                };
+                return { ...prev, blocked };
               });
+              if (blocked) {
+                router.push("/blocked");
+              }
             }
           },
           (err) => {
@@ -134,14 +148,20 @@ export function UserProvider({ children }: { children: ReactNode }) {
     });
 
     return () => unsubscribeAuth();
-  }, []);
+  }, [router]);
 
-  const logout = () => {
+  const logout = async () => {
     try {
-      auth.signOut();
-      router.push("/login");
+      await auth.signOut();
+      await fetch("/api/auth/logout", { method: "POST" });
+
+      document.cookie =
+        "auth-token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+
       setUser(null);
       setUserData(null);
+
+      router.push("/login");
     } catch (err) {
       console.error("Erro ao deslogar:", err);
     }

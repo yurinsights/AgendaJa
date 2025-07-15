@@ -1,6 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useUser } from "@/context/user-context";
+
 import { CustomerDisplay } from "@/components/data-display/customer-display";
 import { HeadingText } from "@/components/ui/text";
 import { OpenModal } from "./actions/open-modal";
@@ -15,7 +18,21 @@ import {
   DialogDescription,
   DialogFooter,
 } from "../../../../components/ui/dialog";
+
 export function CustomerSection() {
+  const { user, loading } = useUser();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.replace("/login");
+    }
+  }, [user, loading, router]);
+
+  if (loading || !user) {
+    return null; 
+  }
+
   const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(
     null
   );
@@ -84,7 +101,9 @@ export function CustomerSection() {
             Tem certeza que deseja excluir esse cliente? Esta ação é irreversível.
           </DialogDescription>
           <DialogFooter>
-            <Button variant="secondary" onClick={() => setDeleteModalOpen(false)}>Cancelar</Button>
+            <Button variant="secondary" onClick={() => setDeleteModalOpen(false)}>
+              Cancelar
+            </Button>
             <Button onClick={() => handleDelete(selectedCustomer!.id!)}>
               Excluir
             </Button>

@@ -1,6 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useUser } from "@/context/user-context";
+
 import { ServiceDisplay } from "@/components/data-display/service-display";
 import { HeadingText } from "@/components/ui/text";
 import { OpenModal } from "./actions/open-modal";
@@ -17,6 +20,19 @@ import {
 } from "../../../../components/ui/dialog";
 
 export function ServiceSection() {
+  const { user, loading } = useUser();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.replace("/login");
+    }
+  }, [user, loading, router]);
+
+  if (loading || !user) {
+    return null;
+  }
+
   const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);

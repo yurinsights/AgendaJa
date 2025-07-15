@@ -1,6 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useUser } from "@/context/user-context";
+
 import { ScheduleDisplay } from "@/components/data-display/schedule-display";
 import { HeadingText } from "@/components/ui/text";
 import { OpenModalSchedule } from "./actions/open-modal";
@@ -17,6 +20,19 @@ import {
 } from "@/components/ui/dialog";
 
 export function ScheduleSection() {
+  const { user, loading } = useUser();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.replace("/login");
+    }
+  }, [user, loading, router]);
+
+  if (loading || !user) {
+    return null;
+  }
+
   const [selectedSchedule, setSelectedSchedule] = useState<Schedule | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
