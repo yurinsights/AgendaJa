@@ -11,6 +11,7 @@ export function useEstabelecimentoInfo() {
   const { user } = useUser();
   const [infos, setInfos] = useState<any>(null);
   const [business, setBusiness] = useState<any>(null);
+  const [socialLinks, setSocialLinks] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -25,8 +26,13 @@ export function useEstabelecimentoInfo() {
 
       if (snap.exists()) {
         const data = snap.data();
+
         setInfos(data.infos || {});
         setBusiness(data.business || {});
+        setSocialLinks({
+          instagram: data.socialLinks?.instagram || "",
+          facebook: data.socialLinks?.facebook || "",
+        });
       } else {
         setError("Documento não encontrado.");
         toast.error("Informações não encontradas.");
@@ -91,7 +97,14 @@ export function useEstabelecimentoInfo() {
       fetchEstabelecimentoInfo,
       updateEstabelecimentoInfo,
     }),
-    [infos, business, loading, error, fetchEstabelecimentoInfo, updateEstabelecimentoInfo]
+    [
+      infos,
+      business,
+      loading,
+      error,
+      fetchEstabelecimentoInfo,
+      updateEstabelecimentoInfo,
+    ]
   );
 
   return memoizedReturn;

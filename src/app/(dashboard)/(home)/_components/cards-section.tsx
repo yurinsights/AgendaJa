@@ -14,14 +14,22 @@ interface SectionCardsProps {
   customerCount: number;
   employeeCount: number;
   scheduleCount: number;
+  totalPreco: string;
 }
 
 export function SectionCards({
   customerCount,
   employeeCount,
   scheduleCount,
+  totalPreco,
 }: SectionCardsProps) {
   const cards = [
+    {
+      title: "Faturamento total",
+      count: totalPreco,
+      icon: <IconTrendingDown />,
+      badge: null,
+    },
     {
       title: "Agendamentos Confirmados",
       count: scheduleCount,
@@ -43,7 +51,7 @@ export function SectionCards({
   ];
 
   return (
-    <div className="grid grid-cols-1 gap-4 @xl/main:grid-cols-2 @5xl/main:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 @xl/main:grid-cols-2 @5xl/main:grid-cols-4">
       {cards.map((card, index) => (
         <Card
           key={index}

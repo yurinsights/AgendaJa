@@ -16,7 +16,6 @@ import { useEstabelecimentoInfo } from "@/hooks/useEstabelecimentoInfo";
 import { useForm } from "react-hook-form";
 import { EstabelecimentoInfo } from "@/types/estabelecimento";
 import { useEffect } from "react";
-import { Separator } from "../ui/separator";
 import { IMaskInput } from "react-imask";
 
 interface EditEstabelecimentoModalProps {
@@ -50,11 +49,24 @@ export function EditEstabelecimentoModal({
         dias_funcionamento: [],
         intervalo: 15,
       },
+      socialLinks: {
+        instagram: "",
+        facebook: "",
+      },
     },
   });
 
   useEffect(() => {
-    if (userData) reset(userData);
+    if (userData) {
+      reset({
+        infos: userData.infos,
+        business: userData.business,
+        socialLinks: {
+          instagram: userData.socialLinks?.instagram || "",
+          facebook: userData.socialLinks?.facebook || "",
+        },
+      });
+    }
   }, [userData, reset]);
 
   const onSubmit = async (data: EstabelecimentoInfo) => {
@@ -126,8 +138,6 @@ export function EditEstabelecimentoModal({
             </div>
           </div>
 
-          <Separator />
-
           <fieldset className="space-y-4">
             <legend className="text-lg font-semibold">
               Especificações de Funcionamento
@@ -151,21 +161,21 @@ export function EditEstabelecimentoModal({
             </div>
           </fieldset>
 
+          <div className="grid md:grid-cols-2 gap-3">
+            <div className="grid gap-3">
+              <Label>Instagram</Label>
+              <Input type="url" {...register("socialLinks.instagram")} />
+            </div>
+            <div className="grid gap-3">
+              <Label>Facebook</Label>
+              <Input type="url" {...register("socialLinks.facebook")} />
+            </div>
+          </div>
+
           <div className="flex flex-col">
             <Label className="text-lg">Dias de Funcionamento</Label>
-            <p className="text-xs text-foreground/70 mb-3">
-              Marque os dias de funcionamento do seu estabelecimento.
-            </p>
-            <div className="grid grid-cols-2 gap-2">
-              {[
-                "domingo",
-                "segunda",
-                "terca",
-                "quarta",
-                "quinta",
-                "sexta",
-                "sabado",
-              ].map((dia) => (
+            <div className="grid grid-cols-2 mt-2 gap-2">
+              {diasDaSemana.map((dia) => (
                 <label key={dia} className="flex items-center space-x-2">
                   <input
                     type="checkbox"

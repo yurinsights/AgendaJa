@@ -23,6 +23,11 @@ export function CustomerSection() {
   const { user, loading } = useUser();
   const router = useRouter();
 
+  const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const { customers, excluirCustomer } = useCustomers();
+
   useEffect(() => {
     if (!loading && !user) {
       router.replace("/login");
@@ -30,16 +35,8 @@ export function CustomerSection() {
   }, [user, loading, router]);
 
   if (loading || !user) {
-    return null; 
+    return null;
   }
-
-  const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(
-    null
-  );
-  const [modalOpen, setModalOpen] = useState(false);
-  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
-
-  const { customers, excluirCustomer } = useCustomers();
 
   const handleEdit = (customer: Customer) => {
     setSelectedCustomer(customer);

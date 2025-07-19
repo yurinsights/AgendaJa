@@ -3,7 +3,6 @@ import { adminAuth } from "@/lib/firebase-admin";
 
 export async function middleware(request: NextRequest) {
   const session = request.cookies.get("session")?.value;
-  const authToken = request.cookies.get("auth-token")?.value;
   const pathname = request.nextUrl.pathname;
 
   const isPublicPath =
@@ -17,10 +16,6 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  if (!authToken) {
-    return NextResponse.redirect(new URL("/login", request.url));
-  }
-
   if (!session) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
@@ -30,10 +25,7 @@ export async function middleware(request: NextRequest) {
     const userId = decodedToken.uid;
 
     const response = await fetch(
-      `${request.nextUrl.origin}/api/check-blocked?userId=${userId}`,
-      {
-        method: "GET",
-      }
+      `${request.nextUrl.origin}/api/check-blocked?userId=${userId}`
     );
 
     const { blocked } = await response.json();

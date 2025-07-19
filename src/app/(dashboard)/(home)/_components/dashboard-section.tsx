@@ -16,6 +16,7 @@ import { Label } from "@/components/ui/label";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Copy } from "lucide-react";
+import { formatCurrency } from "@/utils/formatCurrency";
 
 export function DashboardSection() {
   const { user, userData, loading } = useUser();
@@ -23,7 +24,7 @@ export function DashboardSection() {
 
   const { customerCount } = useCustomers();
   const { employeeCount } = useEmployees();
-  const { confirmedSchedules } = useConfirmedSchedules();
+  const { confirmedSchedules, totalPreco } = useConfirmedSchedules();
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -51,6 +52,7 @@ export function DashboardSection() {
     }
   };
 
+
   return (
     <>
       <div className="flex flex-col gap-1.5">
@@ -70,6 +72,7 @@ export function DashboardSection() {
         customerCount={customerCount}
         employeeCount={employeeCount}
         scheduleCount={confirmedSchedules.length}
+        totalPreco={formatCurrency(totalPreco)}
       />
 
       <div className="flex flex-col gap-2 relative">

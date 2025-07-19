@@ -10,12 +10,5 @@ export async function POST() {
     path: "/",
   });
 
-  response.cookies.set({
-    name: "auth-token",
-    value: "",
-    maxAge: 0,
-    path: "/",
-  });
-
   return response;
 }

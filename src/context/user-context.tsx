@@ -36,6 +36,10 @@ type UserData = {
     dias_funcionamento: string[];
     intervalo: number;
   };
+  socialLinks: {
+    instagram?: string;
+    facebook?: string;
+  };
 };
 
 type UserContextType = {
@@ -69,11 +73,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
       setUserData(null);
       setError(null);
 
-      const hasAuthToken = document.cookie.includes("auth-token=");
-
-      if (!firebaseUser && !hasAuthToken) {
-        router.push("/login");
-        router.replace("/login");
+      if (!firebaseUser) {
         setLoading(false);
         return;
       }
@@ -102,6 +102,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
                 business,
                 plano,
                 blocked: prev?.blocked,
+                socialLinks: data.socialLinks || {},
               }));
             } else {
               setError("Dados do estabelecimento não encontrados.");
@@ -154,9 +155,6 @@ export function UserProvider({ children }: { children: ReactNode }) {
     try {
       await auth.signOut();
       await fetch("/api/auth/logout", { method: "POST" });
-
-      document.cookie =
-        "auth-token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
 
       setUser(null);
       setUserData(null);

@@ -16,6 +16,7 @@ export function useConfirmedSchedules() {
   const { user } = useUser();
   const [confirmedSchedules, setConfirmedSchedules] = useState<Schedule[]>([]);
   const [confirmedCount, setConfirmedCount] = useState(0);
+  const [totalPreco, setTotalPreco] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -23,6 +24,7 @@ export function useConfirmedSchedules() {
     if (!user?.uid) {
       setConfirmedSchedules([]);
       setConfirmedCount(0);
+      setTotalPreco(0);
       setLoading(false);
       return;
     }
@@ -43,12 +45,21 @@ export function useConfirmedSchedules() {
       q,
       (snapshot) => {
         const fetched: Schedule[] = [];
+        let precoSum = 0;
+
         snapshot.forEach((docSnap) => {
           const data = docSnap.data() as ScheduleInput;
           fetched.push({ id: docSnap.id, ...data });
+
+          // acumula o preco (se existir)
+          if (typeof data.preco === "number") {
+            precoSum += data.preco;
+          }
         });
+
         setConfirmedSchedules(fetched);
         setConfirmedCount(snapshot.size);
+        setTotalPreco(precoSum);
         setLoading(false);
       },
       (err) => {
@@ -65,6 +76,7 @@ export function useConfirmedSchedules() {
   return {
     confirmedSchedules,
     confirmedCount,
+    totalPreco, 
     loading,
     error,
   };

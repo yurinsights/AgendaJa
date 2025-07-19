@@ -1,4 +1,6 @@
 export type EstabelecimentoInfo = {
+  category: string;
+  photo: string;
   infos: {
     nome: string;
     email: string;
@@ -15,5 +17,9 @@ export type EstabelecimentoInfo = {
     horario_fim: string;
     dias_funcionamento: string[];
     intervalo: number;
+  };
+  socialLinks: {
+    facebook: string;
+    instagram: string;
   };
 };
