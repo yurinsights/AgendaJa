@@ -10,8 +10,8 @@ import BlockedDialog from "@/components/common/blocked-modal";
 
 export const metadata: Metadata = {
   title: {
-    template: '%s | Agendaí - Adminstrador',
-    default: 'Agendaí - Sistema de Agendamentos',
+    template: '%s | AgendaJá - Administrador',
+    default: 'AgendaJá - Sistema de Agendamentos',
   },
   description: "Sistema completo de agendamentos para seu negócio",
 }
