@@ -17,7 +17,7 @@ import {
   DialogTitle,
   DialogDescription,
   DialogFooter,
-} from "../../../../components/ui/dialog";
+} from "@/components/ui/dialog";
 
 export function CustomerSection() {
   const { user, loading } = useUser();

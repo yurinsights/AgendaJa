@@ -10,6 +10,9 @@ import {
   updateDoc,
   doc,
   serverTimestamp,
+  where,
+  getDocs,
+  setDoc,
 } from "firebase/firestore";
 import { db } from "@/lib/firebaseconfig";
 import { useUser } from "@/context/user-context";
@@ -21,7 +24,6 @@ export function useCustomers() {
   const { user, userData } = useUser();
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [loading, setLoading] = useState(true);
-  // contar total de clientes
   const [customerCount, setCustomerCount] = useState(0);
   const [error, setError] = useState<string | null>(null);
 
@@ -101,16 +103,37 @@ export function useCustomers() {
       setError(null);
 
       try {
-        const customersCollectionRef = collection(
+        const globalQuery = query(
+          collection(db, "cliente"), 
+          where("email", "==", customer.email)
+        );
+        const globalSnapshot = await getDocs(globalQuery);
+
+        let clienteId: string;
+
+        if (!globalSnapshot.empty) {
+          clienteId = globalSnapshot.docs[0].id;
+        } else {
+          const globalDoc = await addDoc(collection(db, "cliente"), {
+            ...customer,
+            createdAt: serverTimestamp(),
+          });
+          clienteId = globalDoc.id;
+        }
+
+        const estabelecimentoRef = doc(
           db,
           "estabelecimento",
           user.uid,
-          "clientes"
+          "clientes",
+          clienteId
         );
-        await addDoc(customersCollectionRef, {
+        await setDoc(estabelecimentoRef, {
           ...customer,
+          clienteGlobalId: clienteId,
           createdAt: serverTimestamp(),
         });
+
         toast.success("Cliente adicionado com sucesso!");
       } catch (err) {
         console.error("Erro ao adicionar cliente:", err);
@@ -136,6 +159,10 @@ export function useCustomers() {
       try {
         const docRef = doc(db, "estabelecimento", user.uid, "clientes", id);
         await updateDoc(docRef, dados);
+
+        const globalRef = doc(db, "clientes", id);
+        await updateDoc(globalRef, dados);
+
         toast.success("Cliente atualizado com sucesso!");
       } catch (err) {
         console.error("Erro ao atualizar cliente:", err);
@@ -161,7 +188,8 @@ export function useCustomers() {
       try {
         const docRef = doc(db, "estabelecimento", user.uid, "clientes", id);
         await deleteDoc(docRef);
-        toast.success("Cliente excluído com sucesso!");
+
+        toast.success("Cliente excluído do estabelecimento!");
       } catch (err) {
         console.error("Erro ao excluir cliente:", err);
         setError("Erro ao excluir cliente. Por favor, tente novamente.");
