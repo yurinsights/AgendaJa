@@ -13,7 +13,7 @@ import { auth, db } from "@/lib/firebaseconfig";
 import { useRouter } from "next/navigation";
 import { useAuthToken } from "@/hooks/useAuthToken";
 
-type UserData = {
+export type UserData = {
   id: string;
   plano?: "starter" | "pro" | "premium";
   blocked?: boolean;
