@@ -26,6 +26,7 @@ export function Form({ loading = false }: EmployeeFormProps) {
           placeholder="ex: João Silva"
           type="text"
           {...register("nome", { required: true })}
+          disabled={loading}
         />
         {errors.nome && (
           <p className="text-red-500 text-sm">Nome obrigatório</p>
@@ -45,6 +46,7 @@ export function Form({ loading = false }: EmployeeFormProps) {
               placeholder="ex: (11) 91234-5678"
               className="input"
               unmask={true}
+              disabled={loading}
             />
           )}
         />
@@ -59,6 +61,7 @@ export function Form({ loading = false }: EmployeeFormProps) {
           placeholder="ex: exemplo@empresa.com"
           type="email"
           {...register("email", { required: true })}
+          disabled={loading}
         />
         {errors.email && (
           <p className="text-red-500 text-sm">Email obrigatório</p>
@@ -78,6 +81,7 @@ export function Form({ loading = false }: EmployeeFormProps) {
               placeholder="ex: 123.456.789-00"
               className="input"
               unmask={true}
+              disabled={loading}
             />
           )}
         />
@@ -92,6 +96,7 @@ export function Form({ loading = false }: EmployeeFormProps) {
           placeholder="ex: Rua das Flores, 123"
           type="text"
           {...register("endereco", { required: true })}
+          disabled={loading}
         />
         {errors.endereco && (
           <p className="text-red-500 text-sm">Endereço obrigatório</p>

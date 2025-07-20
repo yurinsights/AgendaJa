@@ -22,6 +22,13 @@ import {
 export function ScheduleSection() {
   const { user, loading } = useUser();
   const router = useRouter();
+  const [selectedSchedule, setSelectedSchedule] = useState<Schedule | null>(
+    null
+  );
+  const [modalOpen, setModalOpen] = useState(false);
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+
+  const { schedules, deleteSchedule } = useSchedules();
 
   useEffect(() => {
     if (!loading && !user) {
@@ -32,12 +39,6 @@ export function ScheduleSection() {
   if (loading || !user) {
     return null;
   }
-
-  const [selectedSchedule, setSelectedSchedule] = useState<Schedule | null>(null);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
-
-  const { schedules, deleteSchedule } = useSchedules();
 
   const handleEdit = (schedule: Schedule) => {
     setSelectedSchedule(schedule);
@@ -96,10 +97,14 @@ export function ScheduleSection() {
             <DialogTitle>Excluir Agendamento</DialogTitle>
           </DialogHeader>
           <DialogDescription>
-            Tem certeza que deseja excluir esse agendamento? Esta ação é irreversível.
+            Tem certeza que deseja excluir esse agendamento? Esta ação é
+            irreversível.
           </DialogDescription>
           <DialogFooter>
-            <Button variant="secondary" onClick={() => setDeleteModalOpen(false)}>
+            <Button
+              variant="secondary"
+              onClick={() => setDeleteModalOpen(false)}
+            >
               Cancelar
             </Button>
             <Button onClick={() => handleDelete(selectedSchedule!.id!)}>

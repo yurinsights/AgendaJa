@@ -23,16 +23,6 @@ export function EmployeeSection() {
   const { user, loading } = useUser();
   const router = useRouter();
 
-  useEffect(() => {
-    if (!loading && !user) {
-      router.replace("/login");
-    }
-  }, [user, loading, router]);
-
-  if (loading || !user) {
-    return null; 
-  }
-
   const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(
     null
   );
@@ -40,6 +30,16 @@ export function EmployeeSection() {
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 
   const { employees, deleteEmployee } = useEmployees();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.replace("/login");
+    }
+  }, [user, loading, router]);
+
+  if (loading || !user) {
+    return null;
+  }
 
   const handleEdit = (employee: Employee) => {
     setSelectedEmployee(employee);
@@ -98,10 +98,14 @@ export function EmployeeSection() {
             <DialogTitle>Excluir Funcionário</DialogTitle>
           </DialogHeader>
           <DialogDescription>
-            Tem certeza que deseja excluir esse funcionário? Esta ação é irreversível.
+            Tem certeza que deseja excluir esse funcionário? Esta ação é
+            irreversível.
           </DialogDescription>
           <DialogFooter>
-            <Button variant="secondary" onClick={() => setDeleteModalOpen(false)}>
+            <Button
+              variant="secondary"
+              onClick={() => setDeleteModalOpen(false)}
+            >
               Cancelar
             </Button>
             <Button onClick={() => handleDelete(selectedEmployee!.id!)}>

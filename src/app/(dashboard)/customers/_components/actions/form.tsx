@@ -25,6 +25,7 @@ export function Form({ loading = false }: CustomerFormProps) {
           autoComplete="off"
           placeholder="ex: John Doe"
           type="text"
+          disabled={loading}
           {...register("nome", { required: true })}
         />
         {errors.nome && (
@@ -45,6 +46,7 @@ export function Form({ loading = false }: CustomerFormProps) {
               placeholder="ex: (99) 99999-9999"
               className="input"
               unmask={true}
+              disabled={loading}
             />
           )}
         />
@@ -58,6 +60,7 @@ export function Form({ loading = false }: CustomerFormProps) {
           placeholder="ex: example@example.com"
           type="email"
           {...register("email", { required: true })}
+          disabled={loading}
         />
         {errors.email && (
           <p className="text-red-500 text-sm">Email obrigatório</p>

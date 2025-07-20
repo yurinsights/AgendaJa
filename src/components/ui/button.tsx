@@ -61,7 +61,6 @@ function ButtonLink({
   className,
   variant,
   size,
-  asChild = false,
   ...props
 }: React.ComponentProps<"a"> &
   VariantProps<typeof buttonVariants> & {

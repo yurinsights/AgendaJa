@@ -25,7 +25,6 @@ export function DashboardSection() {
   const { customerCount } = useCustomers();
   const { employeeCount } = useEmployees();
   const { confirmedSchedules, totalPreco } = useConfirmedSchedules();
-  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (!loading && !user) {
@@ -44,14 +43,11 @@ export function DashboardSection() {
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(fullUrl);
-      setCopied(true);
       toast.success("URL copiada para a área de transferência.");
-      setTimeout(() => setCopied(false), 2000);
-    } catch (error) {
+    } catch {
       toast.error("Erro ao copiar a URL.");
     }
   };
-
 
   return (
     <>

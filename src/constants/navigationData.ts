@@ -1,8 +1,6 @@
 import {
   IconChartBar,
   IconDashboard,
-  IconHelp,
-  IconSettings,
   IconTag,
   IconTools,
   IconUser,

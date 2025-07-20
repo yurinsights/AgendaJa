@@ -8,10 +8,9 @@ import { CategorySelect } from "@/components/common/comon-ui/category-select";
 
 interface ServiceFormProps {
   loading: boolean;
-  categories?: { id: string; nome: string }[];
 }
 
-export function Form({ loading = false, categories = [] }: ServiceFormProps) {
+export function Form({ loading = false }: ServiceFormProps) {
   const {
     register,
     control,
@@ -26,6 +25,7 @@ export function Form({ loading = false, categories = [] }: ServiceFormProps) {
           autoComplete="off"
           placeholder="ex: Corte Masculino"
           type="text"
+          disabled={loading}
           {...register("nome", { required: true })}
         />
         {errors.nome && (
@@ -38,6 +38,7 @@ export function Form({ loading = false, categories = [] }: ServiceFormProps) {
         <Input
           placeholder="ex: Corte clássico com máquina e tesoura"
           type="text"
+          disabled={loading}
           {...register("descricao")}
         />
       </div>
@@ -54,6 +55,7 @@ export function Form({ loading = false, categories = [] }: ServiceFormProps) {
               step="0.01"
               placeholder="ex: 49.90"
               min={0}
+              disabled={loading}
             />
           )}
         />
@@ -68,7 +70,13 @@ export function Form({ loading = false, categories = [] }: ServiceFormProps) {
           name="duracao"
           control={control}
           render={({ field }) => (
-            <Input {...field} type="number" placeholder="ex: 30" min={0} />
+            <Input
+              {...field}
+              type="number"
+              placeholder="ex: 30"
+              min={0}
+              disabled={loading}
+            />
           )}
         />
         {errors.duracao && (

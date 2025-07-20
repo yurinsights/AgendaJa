@@ -28,7 +28,7 @@ export function ServiceDisplay({
   onDelete,
 }: ServiceDisplayProps) {
   const { services, loading } = useServices();
-  const { categories, loading: loadingCategories } = useCategories();
+  const { categories } = useCategories();
 
   const columns: Column<Service>[] = [
     {

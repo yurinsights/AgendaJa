@@ -23,6 +23,12 @@ export function ServiceSection() {
   const { user, loading } = useUser();
   const router = useRouter();
 
+  const [selectedService, setSelectedService] = useState<Service | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+
+  const { services, deleteService } = useServices();
+
   useEffect(() => {
     if (!loading && !user) {
       router.replace("/login");
@@ -32,12 +38,6 @@ export function ServiceSection() {
   if (loading || !user) {
     return null;
   }
-
-  const [selectedService, setSelectedService] = useState<Service | null>(null);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
-
-  const { services, deleteService } = useServices();
 
   const handleEdit = (service: Service) => {
     setSelectedService(service);
@@ -96,10 +96,14 @@ export function ServiceSection() {
             <DialogTitle>Excluir Serviço</DialogTitle>
           </DialogHeader>
           <DialogDescription>
-            Tem certeza que deseja excluir esse serviço? Esta ação é irreversível.
+            Tem certeza que deseja excluir esse serviço? Esta ação é
+            irreversível.
           </DialogDescription>
           <DialogFooter>
-            <Button variant="secondary" onClick={() => setDeleteModalOpen(false)}>
+            <Button
+              variant="secondary"
+              onClick={() => setDeleteModalOpen(false)}
+            >
               Cancelar
             </Button>
             <Button onClick={() => handleDelete(selectedService!.id!)}>

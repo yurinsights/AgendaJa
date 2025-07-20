@@ -23,16 +23,6 @@ export function CategorySection() {
   const { user, loading } = useUser();
   const router = useRouter();
 
-  useEffect(() => {
-    if (!loading && !user) {
-      router.replace("/login"); 
-    }
-  }, [user, loading, router]);
-
-  if (loading || !user) {
-    return null; 
-  }
-
   const [selectedCategory, setSelectedCategory] = useState<Category | null>(
     null
   );
@@ -40,6 +30,16 @@ export function CategorySection() {
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 
   const { categories, deleteCategory } = useCategories();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.replace("/login");
+    }
+  }, [user, loading, router]);
+
+  if (loading || !user) {
+    return null;
+  }
 
   const handleEdit = (category: Category) => {
     setSelectedCategory(category);
@@ -98,10 +98,14 @@ export function CategorySection() {
             <DialogTitle>Excluir Categoria</DialogTitle>
           </DialogHeader>
           <DialogDescription>
-            Tem certeza que deseja excluir essa categoria? Esta ação é irreversível.
+            Tem certeza que deseja excluir essa categoria? Esta ação é
+            irreversível.
           </DialogDescription>
           <DialogFooter>
-            <Button variant="secondary" onClick={() => setDeleteModalOpen(false)}>
+            <Button
+              variant="secondary"
+              onClick={() => setDeleteModalOpen(false)}
+            >
               Cancelar
             </Button>
             <Button onClick={() => handleDelete(selectedCategory!.id!)}>

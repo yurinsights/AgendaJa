@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import { NavMain } from "@/components/navigation/nav-main"
-import { NavSecondary } from "@/components/navigation/nav-secondary"
 import { NavUser } from "@/components/navigation/nav-user"
 import {
   Sidebar,
@@ -12,11 +11,9 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarSeparator,
 } from "@/components/ui/sidebar"
 import { navigationData as data } from "@/constants/navigationData"
 import Link from "next/link"
-import { IconInnerShadowTop } from "@tabler/icons-react"
 import Image from "next/image"
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
