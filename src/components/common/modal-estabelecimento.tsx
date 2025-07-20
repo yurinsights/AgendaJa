@@ -11,16 +11,62 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useUser } from "@/context/user-context";
+import { UserData, useUser } from "@/context/user-context";
 import { useEstabelecimentoInfo } from "@/hooks/useEstabelecimentoInfo";
 import { useForm } from "react-hook-form";
-import { EstabelecimentoInfo } from "@/types/estabelecimento";
+import { DiasDaSemana, EstabelecimentoInfo } from "@/types/estabelecimento";
 import { useEffect } from "react";
 import { IMaskInput } from "react-imask";
 
 interface EditEstabelecimentoModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+}
+
+function userDataToEstabelecimentoInfo(
+  userData: UserData
+): EstabelecimentoInfo {
+  const dias: Record<DiasDaSemana, boolean> = {
+    domingo: false,
+    segunda: false,
+    terca: false,
+    quarta: false,
+    quinta: false,
+    sexta: false,
+    sabado: false,
+  };
+
+  Object.entries(userData.business.dias_funcionamento).forEach(
+    ([dia, ativo]) => {
+      if (dia in dias && ativo) {
+        dias[dia as DiasDaSemana] = true;
+      }
+    }
+  );
+
+  return {
+    infos: {
+      nome: userData.infos.nome,
+      email: userData.infos.email,
+      email_dono: userData.infos.email_dono ?? "",
+      telefone: userData.infos.telefone ?? "",
+      telefone_dono: userData.infos.telefone_dono ?? "",
+      rua: userData.infos.rua ?? "",
+      numero: userData.infos.numero ?? "",
+      cidade: userData.infos.cidade ?? "",
+      estado: userData.infos.estado ?? "",
+    },
+    business: {
+      horario_inicio: userData.business.horario_inicio,
+      horario_fim: userData.business.horario_fim,
+      intervalo: userData.business.intervalo,
+      dias_funcionamento: dias,
+    },
+    socialLinks: {
+      instagram: userData.socialLinks?.instagram ?? "",
+      facebook: userData.socialLinks?.facebook ?? "",
+    },
+  };
 }
 
 export function EditEstabelecimentoModal({
@@ -30,37 +76,63 @@ export function EditEstabelecimentoModal({
   const { userData } = useUser();
   const { updateEstabelecimentoInfo, loading } = useEstabelecimentoInfo();
 
+  const defaultDias: Record<DiasDaSemana, boolean> = {
+    domingo: false,
+    segunda: false,
+    terca: false,
+    quarta: false,
+    quinta: false,
+    sexta: false,
+    sabado: false,
+  };
+
   const { register, handleSubmit, reset } = useForm<EstabelecimentoInfo>({
-    defaultValues: userData || {
-      infos: {
-        nome: "",
-        email: "",
-        email_dono: "",
-        telefone: "",
-        telefone_dono: "",
-        rua: "",
-        numero: "",
-        cidade: "",
-        estado: "",
-      },
-      business: {
-        horario_inicio: "",
-        horario_fim: "",
-        dias_funcionamento: [],
-        intervalo: 15,
-      },
-      socialLinks: {
-        instagram: "",
-        facebook: "",
-      },
-    },
+    defaultValues: userData
+      ? userDataToEstabelecimentoInfo(userData)
+      : {
+          infos: {
+            nome: "",
+            email: "",
+            email_dono: "",
+            telefone: "",
+            telefone_dono: "",
+            rua: "",
+            numero: "",
+            cidade: "",
+            estado: "",
+          },
+          business: {
+            horario_inicio: "",
+            horario_fim: "",
+            intervalo: 15,
+            dias_funcionamento: {
+              domingo: false,
+              segunda: false,
+              terca: false,
+              quarta: false,
+              quinta: false,
+              sexta: false,
+              sabado: false,
+            },
+          },
+          socialLinks: {
+            instagram: "",
+            facebook: "",
+          },
+        },
   });
 
   useEffect(() => {
     if (userData) {
       reset({
         infos: userData.infos,
-        business: userData.business,
+        business: {
+          ...userData.business,
+          dias_funcionamento: {
+            ...defaultDias,
+            ...userData.business.dias_funcionamento,
+          },
+        },
         socialLinks: {
           instagram: userData.socialLinks?.instagram || "",
           facebook: userData.socialLinks?.facebook || "",
