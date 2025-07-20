@@ -9,9 +9,9 @@ import { EstabelecimentoInfo } from "@/types/estabelecimento";
 
 export function useEstabelecimentoInfo() {
   const { user } = useUser();
-  const [infos, setInfos] = useState<any>(null);
-  const [business, setBusiness] = useState<any>(null);
-  const [socialLinks, setSocialLinks] = useState<any>(null);
+  const [infos, setInfos] = useState<EstabelecimentoInfo["infos"] | null>(null);
+  const [business, setBusiness] = useState<EstabelecimentoInfo["business"] | null>(null);
+  const [socialLinks, setSocialLinks] = useState<EstabelecimentoInfo["socialLinks"] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -93,6 +93,7 @@ export function useEstabelecimentoInfo() {
       infos,
       business,
       loading,
+      socialLinks,
       error,
       fetchEstabelecimentoInfo,
       updateEstabelecimentoInfo,
@@ -101,6 +102,7 @@ export function useEstabelecimentoInfo() {
       infos,
       business,
       loading,
+      socialLinks,
       error,
       fetchEstabelecimentoInfo,
       updateEstabelecimentoInfo,

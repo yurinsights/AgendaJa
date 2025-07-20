@@ -16,6 +16,12 @@ import { useUser } from "@/context/user-context";
 import type { Schedule, ScheduleInput } from "@/types/schedule";
 import { toast } from "sonner";
 
+const planLimits = {
+  starter: 200,
+  pro: 500,
+  premium: 2000,
+};
+
 export function useSchedules() {
   const { user, userData } = useUser();
   const [schedules, setSchedules] = useState<Schedule[]>([]);
@@ -70,12 +76,6 @@ export function useSchedules() {
 
     return () => unsubscribe();
   }, [user]);
-
-  const planLimits = {
-    starter: 200,
-    pro: 500,
-    premium: 2000,
-  };
 
   const addSchedule = useCallback(
     async (schedule: ScheduleInput) => {
@@ -148,8 +148,8 @@ export function useSchedules() {
         setIsAdding(false);
       }
     },
-    [user, userData?.plano, scheduleCount]);
-  
+    [user, userData?.plano, scheduleCount]
+  );
 
   const updateSchedule = useCallback(
     async (

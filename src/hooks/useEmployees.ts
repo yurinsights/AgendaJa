@@ -16,6 +16,12 @@ import { useUser } from "@/context/user-context";
 import type { Employee, EmployeeInput } from "@/types/employee";
 import { toast } from "sonner";
 
+const planLimits = {
+  starter: 6,
+  pro: 20,
+  premium: 100,
+};
+
 export function useEmployees() {
   const { user, userData } = useUser();
   const [employees, setEmployees] = useState<Employee[]>([]);
@@ -28,12 +34,6 @@ export function useEmployees() {
   const [isAdding, setIsAdding] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
-
-  const planLimits = {
-    starter: 6,
-    pro: 20,
-    premium: 100,
-  };
 
   useEffect(() => {
     if (!user?.uid) {
@@ -84,8 +84,6 @@ export function useEmployees() {
         toast.error("User not authenticated to add employee.");
         return;
       }
-
-      
 
       const limit = planLimits[userData?.plano || "starter"] || 6;
 

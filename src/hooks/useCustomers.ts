@@ -20,6 +20,12 @@ import type { Customer, CustomerInput } from "@/types/customer";
 
 import { toast } from "sonner";
 
+const planLimits = {
+  starter: 200,
+  pro: 500,
+  premium: 2000,
+};
+
 export function useCustomers() {
   const { user, userData } = useUser();
   const [customers, setCustomers] = useState<Customer[]>([]);
@@ -73,12 +79,6 @@ export function useCustomers() {
     return () => unsubscribe();
   }, [user]);
 
-  const planLimits = {
-    starter: 200,
-    pro: 500,
-    premium: 2000,
-  };
-
   const adicionarCustomer = useCallback(
     async (customer: CustomerInput) => {
       if (!user?.uid) {
@@ -104,7 +104,7 @@ export function useCustomers() {
 
       try {
         const globalQuery = query(
-          collection(db, "cliente"), 
+          collection(db, "cliente"),
           where("email", "==", customer.email)
         );
         const globalSnapshot = await getDocs(globalQuery);

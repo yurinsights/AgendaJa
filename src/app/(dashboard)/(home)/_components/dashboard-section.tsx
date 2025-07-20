@@ -13,7 +13,6 @@ import { useConfirmedSchedules } from "@/hooks/useConfirmedSchedules";
 import { EmployeeDisplay } from "@/components/data-display/employee-display";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useState } from "react";
 import { toast } from "sonner";
 import { Copy } from "lucide-react";
 import { formatCurrency } from "@/utils/formatCurrency";
