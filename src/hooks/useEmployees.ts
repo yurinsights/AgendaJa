@@ -123,7 +123,7 @@ export function useEmployees() {
         setIsAdding(false);
       }
     },
-    [user, employeeCount]
+    [user, employeeCount, userData?.plano]
   );
 
   const updateEmployee = useCallback(

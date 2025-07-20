@@ -10,8 +10,12 @@ import { EstabelecimentoInfo } from "@/types/estabelecimento";
 export function useEstabelecimentoInfo() {
   const { user } = useUser();
   const [infos, setInfos] = useState<EstabelecimentoInfo["infos"] | null>(null);
-  const [business, setBusiness] = useState<EstabelecimentoInfo["business"] | null>(null);
-  const [socialLinks, setSocialLinks] = useState<EstabelecimentoInfo["socialLinks"] | null>(null);
+  const [business, setBusiness] = useState<
+    EstabelecimentoInfo["business"] | null
+  >(null);
+  const [socialLinks, setSocialLinks] = useState<
+    EstabelecimentoInfo["socialLinks"] | null
+  >(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -59,14 +63,21 @@ export function useEstabelecimentoInfo() {
       try {
         const docRef = doc(db, "estabelecimento", user.uid, "config", "specs");
 
-        const flattened: Record<string, any> = {};
+        type Primitive = string | number | boolean | null;
+
+        const flattened: Record<string, Primitive> = {};
+
         for (const [k, v] of Object.entries(data)) {
           if (typeof v === "object" && v !== null) {
             for (const [subK, subV] of Object.entries(v)) {
-              flattened[`${k}.${subK}`] = subV;
+              if (subV !== undefined) {
+                flattened[`${k}.${subK}`] = subV as Primitive;
+              }
             }
           } else {
-            flattened[k] = v;
+            if (v !== undefined) {
+              flattened[k] = v as Primitive;
+            }
           }
         }
 
