@@ -14,7 +14,6 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { Button } from "../ui/button";
 import { ScheduleCard } from "./schedule-card";
 import { Separator } from "@/components/ui/separator";
 

@@ -251,6 +251,15 @@ export function useSchedules() {
     [user]
   );
 
+  const servicoCountMap = useMemo(() => {
+    const countMap: Record<string, number> = {};
+    for (const agendamento of schedules) {
+      const id = agendamento.servico_id;
+      countMap[id] = (countMap[id] || 0) + 1;
+    }
+    return countMap;
+  }, [schedules]);
+
   const memoizedReturn = useMemo(
     () => ({
       schedules,
@@ -263,6 +272,7 @@ export function useSchedules() {
       addSchedule,
       updateSchedule,
       deleteSchedule,
+      servicoCountMap,
     }),
     [
       schedules,
@@ -275,6 +285,7 @@ export function useSchedules() {
       addSchedule,
       updateSchedule,
       deleteSchedule,
+      servicoCountMap,
     ]
   );
 

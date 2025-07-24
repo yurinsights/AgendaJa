@@ -10,7 +10,6 @@ import { Separator } from "@/components/ui/separator";
 import { useCustomers } from "@/hooks/useCustomers";
 import { useEmployees } from "@/hooks/useEmployees";
 import { useConfirmedSchedules } from "@/hooks/useConfirmedSchedules";
-import { EmployeeDisplay } from "@/components/data-display/employee-display";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
@@ -18,27 +17,28 @@ import { Copy } from "lucide-react";
 import { formatCurrency } from "@/utils/formatCurrency";
 import { ScheduleDisplay } from "@/components/data-display/schedule-display";
 import { useSchedules } from "@/hooks/useSchedules";
+import { ServiceDisplayChart } from "@/components/data-display/service-display-chart";
 
 export function DashboardSection() {
-  const { user, userData, loading } = useUser();
+  const { user, userData, loading: loadingUser } = useUser();
   const router = useRouter();
 
   const { customerCount } = useCustomers();
   const { employeeCount } = useEmployees();
   const { confirmedSchedules, totalPreco } = useConfirmedSchedules();
 
-  const { schedules, loading: loadingSchedules } = useSchedules();
+  const { schedules } = useSchedules();
 
   const hojeStr = new Date().toISOString().split("T")[0];
   const hojeSchedules = schedules.filter((s) => s.data === hojeStr);
 
   useEffect(() => {
-    if (!loading && !user) {
+    if (!loadingUser && !user) {
       router.replace("/login");
     }
-  }, [user, loading, router]);
+  }, [user, loadingUser, router]);
 
-  if (loading || !user) {
+  if (loadingUser || !user) {
     return null;
   }
 
@@ -95,21 +95,29 @@ export function DashboardSection() {
 
       <Separator />
 
-
-      <div className="flex flex-col md:flex-row md:items-center justify-between">
-        <div className="flex flex-col gap-1">
-          <HeadingText>Agendamentos de hoje</HeadingText>
-          <DescriptionText>
-            Visão geral de alguns dos agendamentos de hoje.
-          </DescriptionText>
+      <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid gap-3">
+          <div className="flex flex-col md:flex-row md:items-center justify-between">
+            <div className="flex flex-col gap-1">
+              <HeadingText>Agendamentos de hoje</HeadingText>
+              <DescriptionText>
+                Visão geral de alguns dos agendamentos de hoje.
+              </DescriptionText>
+            </div>
+            <div className="mt-3 md:mt-0">
+              <ButtonLink variant="default" href="/schedules">
+                Ver Tudo
+              </ButtonLink>
+            </div>
+          </div>
+          <ScheduleDisplay
+            paginated
+            hideGroupTitles
+            schedules={hojeSchedules}
+          />
         </div>
-        <div className="mt-3 md:mt-0">
-          <ButtonLink variant="default" href="/schedules">
-            Ver Tudo
-          </ButtonLink>
-        </div>
+        <ServiceDisplayChart />
       </div>
-      <ScheduleDisplay hideGroupTitles schedules={hojeSchedules} />
     </>
   );
 }
