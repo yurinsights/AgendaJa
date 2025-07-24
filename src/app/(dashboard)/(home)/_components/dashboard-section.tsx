@@ -16,6 +16,8 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { Copy } from "lucide-react";
 import { formatCurrency } from "@/utils/formatCurrency";
+import { ScheduleDisplay } from "@/components/data-display/schedule-display";
+import { useSchedules } from "@/hooks/useSchedules";
 
 export function DashboardSection() {
   const { user, userData, loading } = useUser();
@@ -24,6 +26,11 @@ export function DashboardSection() {
   const { customerCount } = useCustomers();
   const { employeeCount } = useEmployees();
   const { confirmedSchedules, totalPreco } = useConfirmedSchedules();
+
+  const { schedules, loading: loadingSchedules } = useSchedules();
+
+  const hojeStr = new Date().toISOString().split("T")[0];
+  const hojeSchedules = schedules.filter((s) => s.data === hojeStr);
 
   useEffect(() => {
     if (!loading && !user) {
@@ -88,21 +95,21 @@ export function DashboardSection() {
 
       <Separator />
 
+
       <div className="flex flex-col md:flex-row md:items-center justify-between">
         <div className="flex flex-col gap-1">
-          <HeadingText>Lista de Funcionários</HeadingText>
+          <HeadingText>Agendamentos de hoje</HeadingText>
           <DescriptionText>
-            Visão geral de alguns dos funcionários já cadastrados no sistema.
+            Visão geral de alguns dos agendamentos de hoje.
           </DescriptionText>
         </div>
-
         <div className="mt-3 md:mt-0">
-          <ButtonLink variant="default" href="/customers">
+          <ButtonLink variant="default" href="/schedules">
             Ver Tudo
           </ButtonLink>
         </div>
       </div>
-      <EmployeeDisplay itemsPerPage={10} />
+      <ScheduleDisplay hideGroupTitles schedules={hojeSchedules} />
     </>
   );
 }

@@ -80,7 +80,7 @@ export function Form({ loading = false }: FormProps) {
             />
           )}
         />
-      {/* <div className="flex flex-col gap-2">
+        {/* <div className="flex flex-col gap-2">
         <Label>Data</Label>
         <Controller
           name="data"
@@ -159,20 +159,29 @@ export function Form({ loading = false }: FormProps) {
 
       <div className="flex flex-col gap-2">
         <Label>Status</Label>
-        <Select
-          {...register("status", { required: true })}
-          disabled={loading}
-          defaultValue="pendente"
-        >
-          <SelectTrigger className="w-full">
-            <SelectValue placeholder="Selecione o status"></SelectValue>
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="pendente">Pendente</SelectItem>
-            <SelectItem value="confirmado">Confirmado</SelectItem>
-            <SelectItem value="cancelado">Cancelado</SelectItem>
-          </SelectContent>
-        </Select>
+        <Controller
+          name="status"
+          control={control}
+          rules={{ required: true }}
+          render={({ field }) => (
+            <Select
+              onValueChange={field.onChange}
+              value={field.value}
+              defaultValue="pendente"
+              disabled={loading}
+            >
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="Selecione o status" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="pendente">Pendente</SelectItem>
+                <SelectItem value="confirmado">Confirmado</SelectItem>
+                <SelectItem value="cancelado">Cancelado</SelectItem>
+              </SelectContent>
+            </Select>
+          )}
+        />
+
         {errors.status && (
           <p className="text-red-500 text-sm">Status obrigatório</p>
         )}

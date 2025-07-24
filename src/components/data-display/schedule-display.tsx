@@ -14,32 +14,27 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Column, DataTable } from "../ui/data-table";
 import { Button } from "../ui/button";
-import { Edit2, Trash2 } from "lucide-react";
-import { formatCurrency } from "@/utils/formatCurrency";
+import { ScheduleCard } from "./schedule-card";
+import { Separator } from "@/components/ui/separator";
 
 interface ScheduleDisplayProps {
   paginated?: boolean;
   itemsPerPage?: number;
   onEdit?: (schedule: Schedule) => void;
   onDelete?: (scheduleId: string) => void;
+  schedules?: Schedule[];
+  hideGroupTitles?: boolean;
 }
 
 export function ScheduleDisplay({
-  paginated = false,
-  itemsPerPage = 0,
   onEdit,
   onDelete,
+  schedules: initialSchedules,
+  hideGroupTitles = false,
 }: ScheduleDisplayProps) {
-  const { schedules, loading } = useSchedules();
+  const { schedules: hookSchedules, loading } = useSchedules();
+
   const { customers } = useCustomers();
   const { employees } = useEmployees();
   const { services } = useServices();
@@ -59,133 +54,75 @@ export function ScheduleDisplay({
     setCustomerDialogOpen(true);
   };
 
-  const columns = useMemo<Column<Schedule>[]>( 
-    () => [
-      {
-        header: "ID",
-        accessor: "id",
-        className: "w-12 pr-5",
-        render: (row) =>
-          row.id.length > 5 ? row.id.slice(0, 5) + "…" : row.id,
-      },
-      {
-        header: "Cliente",
-        accessor: "cliente_id",
-        render: (row) => (
-          <Button
-            variant="link"
-            className="p-0 h-auto"
-            onClick={() => openCustomerDialog(row.cliente_id)}
-          >
-            Ver Cliente
-          </Button>
-        ),
-      },
-      {
-        header: "Funcionário",
-        accessor: "funcionario_id",
-        render: (row) => {
-          const employee = employees.find((e) => e.id === row.funcionario_id);
-          return employee?.nome || "—";
-        },
-      },
-      {
-        header: "Serviço",
-        accessor: "servico_id",
-        render: (row) => {
-          const service = services.find((s) => s.id === row.servico_id);
-          return service?.nome || "—";
-        },
-      },
-      { header: "Data", accessor: "data" },
-      { header: "Horário", accessor: "horario" },
-      { header: "Duração (min)", accessor: "duracao" },
-      {
-        header: "Preço",
-        accessor: "preco",
-        render: (row) => formatCurrency(row.preco),
-      },
-      { header: "Status", accessor: "status", render: (row) => <span className="capitalize">{row.status}</span> },
-    ],
-    [employees, services]
-  );
+  const schedules = initialSchedules ?? hookSchedules;
+  const hoje = new Date();
+  const hojeStr = hoje.toISOString().split("T")[0];
 
-  if (loading) return <p>Carregando schedules…</p>;
+  const amanha = new Date();
+  amanha.setDate(amanha.getDate() + 1);
+  const amanhaStr = amanha.toISOString().split("T")[0];
+
+  const sortByDateTime = (a: Schedule, b: Schedule) => {
+    const dataA = new Date(`${a.data}T${a.horario}`);
+    const dataB = new Date(`${b.data}T${b.horario}`);
+    return dataA.getTime() - dataB.getTime();
+  };
+
+  const grouped = useMemo(() => {
+    const hojeList = schedules
+      .filter((s) => s.data === hojeStr)
+      .sort(sortByDateTime);
+    const amanhaList = schedules
+      .filter((s) => s.data === amanhaStr)
+      .sort(sortByDateTime);
+    const futuros = schedules
+      .filter((s) => s.data > amanhaStr)
+      .sort(sortByDateTime);
+    const passados = schedules
+      .filter((s) => s.data < hojeStr)
+      .sort(sortByDateTime);
+
+    return { hojeList, amanhaList, futuros, passados };
+  }, [schedules]);
+
+  if (loading) return <p>Carregando agendamentos…</p>;
+
+  const renderGroup = (title: string, items: Schedule[]) =>
+    items.length > 0 && (
+      <div className="mb-8">
+        {!hideGroupTitles && (
+          <>
+            <h2 className="text-lg font-bold mb-2">{title}</h2>
+            <Separator className="mb-4" />
+          </>
+        )}
+        <div className="grid gap-4 md:grid-cols-3">
+          {items.map((sch) => (
+            <ScheduleCard
+              key={sch.id}
+              schedule={sch}
+              employeeName={
+                employees.find((e) => e.id === sch.funcionario_id)?.nome
+              }
+              serviceName={services.find((s) => s.id === sch.servico_id)?.nome}
+              customerName={
+                customers.find((c) => c.id === sch.cliente_id)?.nome
+              }
+              onEdit={onEdit}
+              onDelete={onDelete}
+              onCustomerClick={openCustomerDialog}
+            />
+          ))}
+        </div>
+      </div>
+    );
 
   return (
     <>
-      <div className="hidden md:block">
-        <DataTable<Schedule>
-          paginated={paginated}
-          itemsPerPage={itemsPerPage}
-          columns={columns}
-          data={schedules}
-          onEdit={(row) => onEdit && onEdit(row)}
-          onDelete={(row) => onDelete && onDelete(row.id)}
-        />
-      </div>
-
-      <div className="block md:hidden space-y-4">
-        {schedules.map((sch) => {
-          const employee = employees.find((e) => e.id === sch.funcionario_id);
-          const service = services.find((s) => s.id === sch.servico_id);
-          return (
-            <Card className="bg-card-gradient" key={sch.id}>
-              <CardHeader>
-                <div className="flex justify-between">
-                  <div className="flex flex-col gap-1">
-                    <CardTitle className="text-base">
-                      {sch.data} às {sch.horario}
-                    </CardTitle>
-                    <CardDescription>Status: {sch.status}</CardDescription>
-                  </div>
-                  <div className="flex gap-1">
-                    {onEdit && (
-                      <Button variant="secondary" onClick={() => onEdit(sch)}>
-                        <Edit2 />
-                      </Button>
-                    )}
-                    {onDelete && (
-                      <Button
-                        variant="destructive"
-                        onClick={() => onDelete(sch.id)}
-                      >
-                        <Trash2 />
-                      </Button>
-                    )}
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent className="text-sm space-y-1">
-                <p>
-                  <span className="font-medium">Cliente:</span>{" "}
-                  <Button
-                    variant="link"
-                    className="p-0 h-auto"
-                    onClick={() => openCustomerDialog(sch.cliente_id)}
-                  >
-                    Ver Cliente
-                  </Button>
-                </p>
-                <p>
-                  <span className="font-medium">Funcionário:</span>{" "}
-                  {employee?.nome || "—"}
-                </p>
-                <p>
-                  <span className="font-medium">Serviço:</span>{" "}
-                  {service?.nome || "—"}
-                </p>
-                <p>
-                  <span className="font-medium">Duração:</span> {sch.duracao} min
-                </p>
-                <p>
-                  <span className="font-medium">Preço:</span> R$ {sch.preco}
-                </p>
-              </CardContent>
-            </Card>
-          );
-        })}
-      </div>
+      {renderGroup("Hoje", grouped.hojeList)}
+      {renderGroup("Amanhã", grouped.amanhaList)}
+      {renderGroup("Próximos", grouped.futuros)}
+      {renderGroup("Passados", grouped.passados)}
 
       <Dialog open={customerDialogOpen} onOpenChange={setCustomerDialogOpen}>
         <DialogContent>

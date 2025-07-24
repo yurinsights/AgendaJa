@@ -34,13 +34,10 @@ export function SiteHeader() {
           <SidebarTrigger className="-ml-1" />
           <Separator
             orientation="vertical"
-            className="mx-2 data-[orientation=vertical]:h-4"
+            className="block mx-2 data-[orientation=vertical]:h-4"
           />
-          <Link href="/" className="md:hidden flex items-center gap-1 flex-row">
-            <Image src="/IconeLogo.png" alt="Logo" width={25} height={30} />
-            <span className="text-[14px] text-[#00AEEF] font-semibold">
-              AgendAí
-            </span>
+          <Link href="/" className="flex md:hidden items-center gap-1 flex-row">
+            <Image src="/logo-letreiro.png" alt="Logo" width={100} height={30} />
           </Link>
           <Separator
             orientation="vertical"

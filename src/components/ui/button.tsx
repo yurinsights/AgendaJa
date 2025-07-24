@@ -70,6 +70,7 @@ function ButtonLink({
   return (
     <Link
       data-slot="button"
+      prefetch
       href={props.href as string}
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
