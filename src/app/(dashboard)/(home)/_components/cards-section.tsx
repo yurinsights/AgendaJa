@@ -3,6 +3,7 @@ import { IconTrendingDown, IconTrendingUp } from "@tabler/icons-react";
 import {
   Card,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -26,29 +27,34 @@ export function SectionCards({
       count: totalPreco,
       icon: <IconTrendingDown />,
       badge: null,
+      description: "Veja o faturamento total do seu negócio.",
     },
     {
       title: "Agendamentos Confirmados",
       count: scheduleCount,
       icon: <IconTrendingUp />,
       badge: null,
+      description: "Veja os agendamentos confirmados.",
     },
     {
       title: "Total de clientes",
       count: customerCount,
       icon: <IconTrendingDown />,
       badge: null,
+      description: "Veja o total de clientes do seu negócio.",
     },
     {
       title: "Total de funcionários",
       count: employeeCount,
       icon: <IconTrendingUp />,
       badge: null,
+      description: "Veja o total de funcionários do seu negócio.",
     },
+
   ];
 
   return (
-    <div className="grid grid-cols-1 gap-4 @xl/main:grid-cols-2 @5xl/main:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 @xl/main:grid-cols-2">
       {cards.map((card, index) => (
         <Card
           key={index}
@@ -63,14 +69,14 @@ export function SectionCards({
               <Badge variant="outline">{card.icon} +X%</Badge>
             </CardAction> */}
           </CardHeader>
-          {/* <CardFooter className="flex-col items-start gap-1.5 text-sm">
+          <CardFooter className="flex-col items-start gap-1.5 text-sm">
             <div className="line-clamp-1 flex gap-2 font-medium">
-              Futura Feature {card.icon}
+              Dados atualizados em tempo real
             </div>
             <div className="text-muted-foreground">
-              Futura Feature
+              {card.description}
             </div>
-          </CardFooter> */}
+          </CardFooter>
         </Card>
       ))}
     </div>

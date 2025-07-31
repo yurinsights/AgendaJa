@@ -1,7 +1,13 @@
 "use client";
 
 import { Schedule } from "@/types/schedule";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Edit2, Trash2 } from "lucide-react";
 import { formatDate } from "@/utils/format-date";
@@ -31,9 +37,15 @@ export function ScheduleCard({
 
   let cardClass = "bg-card-gradient shadow-none";
 
-  if (dataHoraAgendamento < agora) {
+  const isPast = dataHoraAgendamento < agora;
+  const isToday = schedule.data === hoje;
+  const isCancelled = schedule.status === "cancelado";
+
+  if (isCancelled) {
+    cardClass += " opacity-50 border border-red-500";
+  } else if (isPast) {
     cardClass += " opacity-50";
-  } else if (schedule.data === hoje) {
+  } else if (isToday) {
     cardClass += " border border-green-500";
   } else {
     cardClass += " border border-orange-500";
@@ -47,7 +59,22 @@ export function ScheduleCard({
             <CardTitle className="text-base">
               {formatDate(schedule.data)} às {schedule.horario}
             </CardTitle>
-            <CardDescription>Status: {schedule.status}</CardDescription>
+            <CardDescription>
+              Status:{" "}
+              <span
+                className={
+                  schedule.status === "cancelado"
+                    ? "text-red-500 capitalize"
+                    : schedule.status === "pendente"
+                    ? "text-yellow-500 capitalize"
+                    : schedule.status === "confirmado"
+                    ? "text-green-500 capitalize"
+                    : "capitalize"
+                }
+              >
+                {schedule.status}
+              </span>
+            </CardDescription>
           </div>
           <div className="flex gap-1">
             {onEdit && (
@@ -56,7 +83,10 @@ export function ScheduleCard({
               </Button>
             )}
             {onDelete && (
-              <Button variant="destructive" onClick={() => onDelete(schedule.id)}>
+              <Button
+                variant="destructive"
+                onClick={() => onDelete(schedule.id)}
+              >
                 <Trash2 />
               </Button>
             )}
@@ -75,7 +105,8 @@ export function ScheduleCard({
           </Button>
         </p>
         <p>
-          <span className="font-medium">Funcionário:</span> {employeeName || "—"}
+          <span className="font-medium">Funcionário:</span>{" "}
+          {employeeName || "—"}
         </p>
         <p>
           <span className="font-medium">Serviço:</span> {serviceName || "—"}

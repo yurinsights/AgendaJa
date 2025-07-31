@@ -17,6 +17,7 @@ export type UserData = {
   id: string;
   plano?: "starter" | "pro" | "premium";
   blocked?: boolean;
+  photo?: string;
   infos: {
     nome: string;
     email: string;
@@ -24,6 +25,8 @@ export type UserData = {
     telefone?: string;
     endereco?: string;
     cidade?: string;
+    cep?: string;
+
     estado?: string;
     numero?: string;
     rua?: string;

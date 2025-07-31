@@ -27,7 +27,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               asChild
               className="data-[slot=sidebar-menu-button]:!p-1.5 bg-transparent hover:bg-transparent active:bg-transparent focus:bg-transparent"
             >
-              <Link href="/" className="mt-1 md:mt-0">
+              <Link data-slot="sidebar-menu-logo" prefetch href="/" className="mt-1 md:mt-0">
                 <Image src="/logo-letreiro.png" alt="Logo" width={110} height={30} />
               </Link>
             </SidebarMenuButton>

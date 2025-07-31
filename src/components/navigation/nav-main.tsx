@@ -34,7 +34,7 @@ export function NavMain({
 
             return (
               <SidebarMenuItem key={item.title}>
-                <Link href={item.url}>
+                <Link prefetch href={item.url}>
                   <SidebarMenuButton
                     className={cn(
                       "py-5 cursor-pointer active:bg-accent-secondary hover:bg-accent-secondary transition-all",

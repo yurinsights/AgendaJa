@@ -177,6 +177,7 @@ export function Form({ loading = false }: FormProps) {
                 <SelectItem value="pendente">Pendente</SelectItem>
                 <SelectItem value="confirmado">Confirmado</SelectItem>
                 <SelectItem value="cancelado">Cancelado</SelectItem>
+                <SelectItem value="nao_compareceu">Não compareceu</SelectItem>
               </SelectContent>
             </Select>
           )}

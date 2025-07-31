@@ -27,7 +27,7 @@ export function ServiceDisplayChart() {
   const cores = [
     "oklch(0.546 0.245 262.881)",
     "oklch(0.379 0.146 265.522)",
-    "#F59E0B",
+    "oklch(0.488 0.243 264.376)",
     "#EF4444",
     "#3B82F6",
     "#8B5CF6",
@@ -49,10 +49,10 @@ export function ServiceDisplayChart() {
   );
 
   return (
-    <Card className="flex flex-col bg-card-gradient">
+    <Card className="flex flex-col bg-card-gradient shadow-none">
       <CardHeader className="items-center pb-0">
-        <CardTitle>Serviços Mais Requisitados</CardTitle>
-        <CardDescription>Baseado nos agendamentos ativos</CardDescription>
+        <CardTitle>Serviços Mais Agendados</CardTitle>
+        <CardDescription>Baseado nos agendamentos confirmados</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 pb-0">
         <ChartContainer
@@ -70,7 +70,7 @@ export function ServiceDisplayChart() {
               nameKey="nome"
               cx="50%"
               cy="50%"
-              outerRadius={80}
+              outerRadius={95}
               label
             >
               {chartData.map((entry, index) => (
@@ -82,10 +82,10 @@ export function ServiceDisplayChart() {
       </CardContent>
       <CardFooter className="flex-col gap-2 text-sm">
         <div className="flex items-center gap-2 leading-none font-medium">
-          Baseado nos agendamentos cadastrados{" "}
+          Baseado nos agendamentos confirmados{" "}
           <TrendingUp className="h-4 w-4" />
         </div>
-        <div className="text-muted-foreground leading-none">
+        <div className="text-left text-muted-foreground">
           Mostrando os serviços mais agendados
         </div>
       </CardFooter>

@@ -54,12 +54,19 @@ export function ScheduleDisplay({
   };
 
   const schedules = initialSchedules ?? hookSchedules;
-  const hoje = new Date();
-  const hojeStr = hoje.toISOString().split("T")[0];
+  const formatToDateStr = (date: Date) => {
+    return date
+      .toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" })
+      .split("/")
+      .reverse()
+      .join("-");
+  };
+
+  const hojeStr = formatToDateStr(new Date());
 
   const amanha = new Date();
   amanha.setDate(amanha.getDate() + 1);
-  const amanhaStr = amanha.toISOString().split("T")[0];
+  const amanhaStr = formatToDateStr(amanha);
 
   const sortByDateTime = (a: Schedule, b: Schedule) => {
     const dataA = new Date(`${a.data}T${a.horario}`);
@@ -82,7 +89,7 @@ export function ScheduleDisplay({
       .sort(sortByDateTime);
 
     return { hojeList, amanhaList, futuros, passados };
-  }, [schedules]);
+  }, [schedules, hojeStr, amanhaStr]);
 
   if (loading) return <p>Carregando agendamentos…</p>;
 
@@ -91,7 +98,7 @@ export function ScheduleDisplay({
       <div className="mb-8">
         {!hideGroupTitles && (
           <>
-            <h2 className="text-lg font-bold mb-2">{title}</h2>
+            <h2 className="text-xl font-semibold mb-2">{title}</h2>
             <Separator className="mb-4" />
           </>
         )}

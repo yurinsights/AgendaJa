@@ -252,12 +252,12 @@ export function useSchedules() {
   );
 
   const servicoCountMap = useMemo(() => {
-    const countMap: Record<string, number> = {};
-    for (const agendamento of schedules) {
-      const id = agendamento.servico_id;
-      countMap[id] = (countMap[id] || 0) + 1;
-    }
-    return countMap;
+    return schedules
+      .filter((s) => s.status === "confirmado")
+      .reduce((acc, s) => {
+        acc[s.servico_id] = (acc[s.servico_id] || 0) + 1;
+        return acc;
+      }, {} as Record<string, number>);
   }, [schedules]);
 
   const memoizedReturn = useMemo(
