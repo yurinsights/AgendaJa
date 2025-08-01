@@ -1,5 +1,5 @@
 import { Container } from "@/components/common/container";
-import { CategorySection } from "./_components/category-section";
+import { CategoryContainer } from "@/containers/category-container";
 
 import { Metadata } from "next";
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <Container>
-      <CategorySection />
+      <CategoryContainer />
     </Container>
   );
 }

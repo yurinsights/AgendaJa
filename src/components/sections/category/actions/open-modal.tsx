@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { useCategories } from "@/hooks/useCategories";
 import { CategoryInput, Category } from "@/types/category";
-import { Form } from "@/app/(dashboard)/categories/_components/actions/form";
+import { Form } from "./form";
 import { Button } from "@/components/ui/button";
 import { useForm, FormProvider } from "react-hook-form";
 import { useEffect } from "react";
