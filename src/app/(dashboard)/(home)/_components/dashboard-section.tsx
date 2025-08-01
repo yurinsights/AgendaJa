@@ -14,12 +14,12 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { Copy, Instagram } from "lucide-react";
 import { formatCurrency } from "@/utils/formatCurrency";
-import { ScheduleDisplay } from "@/components/data-display/schedule-display";
 import { useSchedules } from "@/hooks/useSchedules";
 import { ServiceDisplayChart } from "@/components/data-display/service-display-chart";
 import { Card } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Link from "next/link";
+import { ScheduleDisplayContainer } from "@/containers/schedule-display-container";
 
 export function DashboardSection() {
   const { user, userData, loading: loadingUser } = useUser();
@@ -148,11 +148,7 @@ export function DashboardSection() {
           </div>
         </div>
         {hojeSchedules && hojeSchedules.length > 0 ? (
-          <ScheduleDisplay
-            paginated
-            hideActions={true}
-            schedules={hojeSchedules}
-          />
+          <ScheduleDisplayContainer schedules={hojeSchedules} />
         ) : (
           <p className=" text-muted-foreground mt-4">
             Nenhum agendamento para hoje.

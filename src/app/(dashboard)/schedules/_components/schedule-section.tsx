@@ -28,6 +28,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { StatusFilterButtons } from "@/components/common/comon-ui/status-filter";
+import { ScheduleDisplayContainer } from "@/containers/schedule-display-container";
 
 type StatusType =
   | null
@@ -145,12 +146,10 @@ export function ScheduleSection() {
         currentStatus={filterStatus}
         onChange={setFilterStatus}
       />
-      <ScheduleDisplay
-        paginated={true}
-        itemsPerPage={20}
+      <ScheduleDisplayContainer
         schedules={filteredSchedules}
-        onEdit={handleEdit}
         onDelete={handleDeleteFromDisplay}
+        onEdit={handleEdit}
       />
 
       <Dialog open={deleteModalOpen} onOpenChange={setDeleteModalOpen}>
