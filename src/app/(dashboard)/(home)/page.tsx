@@ -1,5 +1,5 @@
 import { Container } from "@/components/common/container";
-import { DashboardSection } from "@/app/(dashboard)/(home)/_components/dashboard-section";
+import { DashboardContainer } from "@/containers/dashboard-container";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <Container>
-      <DashboardSection />
+      <DashboardContainer />
     </Container>
   );
 }

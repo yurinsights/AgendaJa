@@ -1,62 +1,37 @@
-"use client";
-
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { useUser } from "@/context/user-context";
 import { SectionCards } from "@/components/common/cards-section";
 import { DescriptionText, HeadingText } from "@/components/ui/text";
 import { Button, ButtonLink } from "@/components/ui/button";
-import { useCustomers } from "@/hooks/useCustomers";
-import { useEmployees } from "@/hooks/useEmployees";
-import { useConfirmedSchedules } from "@/hooks/useConfirmedSchedules";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { toast } from "sonner";
 import { Copy, Instagram } from "lucide-react";
-import { formatCurrency } from "@/utils/formatCurrency";
-import { useSchedules } from "@/hooks/useSchedules";
 import { ServiceDisplayChart } from "@/components/data-display/service-display-chart";
 import { Card } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Link from "next/link";
 import { ScheduleDisplayContainer } from "@/containers/schedule-display-container";
+import { formatCurrency } from "@/utils/formatCurrency";
 
-export function DashboardSection() {
-  const { user, userData, loading: loadingUser } = useUser();
-  const router = useRouter();
+interface DashboardSectionProps {
+  userData: any;
+  customerCount: number;
+  employeeCount: number;
+  confirmedSchedules: any[];
+  totalPreco: number;
+  hojeSchedules: any[];
+  fullUrl: string;
+  onCopyUrl: () => void;
+}
 
-  const { customerCount } = useCustomers();
-  const { employeeCount } = useEmployees();
-  const { confirmedSchedules, totalPreco } = useConfirmedSchedules();
-
-  const { schedules } = useSchedules();
-
-  const hojeStr = new Date().toISOString().split("T")[0];
-  const hojeSchedules = schedules.filter((s) => s.data === hojeStr);
-
-  useEffect(() => {
-    if (!loadingUser && !user) {
-      router.replace("/login");
-    }
-  }, [user, loadingUser, router]);
-
-  if (loadingUser || !user) {
-    return null;
-  }
-
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "";
-  const id = userData?.id;
-  const fullUrl = `${baseUrl}/estabelecimento/${id}`;
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(fullUrl);
-      toast.success("URL copiada para a área de transferência.");
-    } catch {
-      toast.error("Erro ao copiar a URL.");
-    }
-  };
-
+export function DashboardSection({
+  userData,
+  customerCount,
+  employeeCount,
+  confirmedSchedules,
+  totalPreco,
+  hojeSchedules,
+  fullUrl,
+  onCopyUrl,
+}: DashboardSectionProps) {
   return (
     <>
       <div className="grid lg:grid-cols-3 2xl:grid-cols-4 gap-4">
@@ -67,7 +42,7 @@ export function DashboardSection() {
               <span className="font-semibold text-primary">
                 {userData?.infos.nome}
               </span>
-              !{" "}
+              !
             </HeadingText>
             <DescriptionText className="mb-3">
               Aqui estão algumas métricas importantes sobre o seu
@@ -123,7 +98,7 @@ export function DashboardSection() {
               type="button"
               size="icon"
               variant="default"
-              onClick={handleCopy}
+              onClick={onCopyUrl}
               className="absolute h-11 w-11 left-0 rounded-r-none top-1/2 -translate-y-1/2"
             >
               <Copy size={16} />
@@ -150,7 +125,7 @@ export function DashboardSection() {
         {hojeSchedules && hojeSchedules.length > 0 ? (
           <ScheduleDisplayContainer schedules={hojeSchedules} />
         ) : (
-          <p className=" text-muted-foreground mt-4">
+          <p className="text-muted-foreground mt-4">
             Nenhum agendamento para hoje.
           </p>
         )}
