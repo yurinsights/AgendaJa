@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useUser } from "@/context/user-context";
-import { SectionCards } from "@/app/(dashboard)/(home)/_components/cards-section";
+import { SectionCards } from "@/components/common/cards-section";
 import { DescriptionText, HeadingText } from "@/components/ui/text";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { useCustomers } from "@/hooks/useCustomers";
@@ -150,7 +150,7 @@ export function DashboardSection() {
         {hojeSchedules && hojeSchedules.length > 0 ? (
           <ScheduleDisplay
             paginated
-            hideGroupTitles
+            hideActions={true}
             schedules={hojeSchedules}
           />
         ) : (

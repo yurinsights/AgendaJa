@@ -72,7 +72,7 @@ export function DataTable<T extends { id: string | number }>({
                 </TableCell>
               ))}
               {(onEdit || onDelete) && (
-                <TableCell className="py-2 flex flex-row gap-2 justify-end ">
+                <TableCell className="py-2 ml-auto w-10 flex flex-row gap-2 justify-end ">
                   <Button
                     variant="secondary"
                     size="icon"
