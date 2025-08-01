@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useUser } from "@/context/user-context";
 import { useCategories } from "@/hooks/useCategories";
 import { Category } from "@/types/category";
-import { CategorySection } from "@/components/sections/category/category-section";
+import { CategorySection } from "@/sections/category/category-section";
 
 export function CategoryContainer() {
   const { user, loading } = useUser();
